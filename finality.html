@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0a0e0b">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Evidence requirements for independent Zenon producer selection, canonical checkpoints and asset-aware Bitcoin vault releases.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Zenon finality and vault authorization / edgepillar research</title>
+  <link rel="canonical" href="https://edgepillar.com/zenon-btc-vault-research/finality.html">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css?v=f180b6e12d2d">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="home" href="./"><span class="prompt" aria-hidden="true">&gt;_</span> Vault Research</a>
+    <nav aria-label="Study sections">
+      <a href="#checkpoint">Checkpoint</a>
+      <a href="#election">Pillar election</a>
+      <a href="#authorization">Vault authorization</a>
+    </nav>
+    <a class="header-source" href="https://github.com/edgepillar/zenon-btc-vault/pull/18">Proof B source</a>
+  </header>
+
+  <main id="main" class="wrap">
+    <header class="section" aria-labelledby="title">
+      <p class="label scope">Source review · <time datetime="2026-12-02">2 Dec 2026</time></p>
+      <h1 id="title">Zenon <span>finality and authorization</span></h1>
+      <p class="section-intro">The Vault’s devnet runner checks signed Momentum headers and Settlement state. An independent release verifier also needs evidence that the signers were elected on the selected chain and that the release anchor satisfies that network’s fork policy.</p>
+    </header>
+
+    <section class="section" id="checkpoint" aria-labelledby="checkpoint-heading">
+      <h2 id="checkpoint-heading">What the checkpoint proves</h2>
+      <p class="section-intro">The node overlay checks the producer at each header’s parent using its local ledger. The offline replay verifies the signed v3 hash preimages, header links and six Settlement paths at the cut. The registered Proof B circuit uses two signatures from three deterministic test authorities. These are three different checks.</p>
+      <p>The historical chain-69 fixture retains Momentum 151–181. Applying the pinned 300-second tick rule to the timestamps in the signed preimages gives two election cutoffs, 320 and 20 seconds before the first retained header. Both of the required election snapshots therefore fall outside the retained segment. The 30 successors support the pinned devnet node’s rollback policy for the selected header. The cut header’s own state is an observation at the end of that segment.</p>
+      <div class="link-list">
+        <a href="https://github.com/edgepillar/zenon-btc-vault/blob/6136c3e25c1f89faf7a38c0c91e09dc50dce0278/research/zeno-native-checkpoint/README.md">Capture and replay scope</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/blob/6136c3e25c1f89faf7a38c0c91e09dc50dce0278/research/zeno-native-checkpoint/fixture/native-checkpoint.json">Signed fixture</a>
+        <a href="https://github.com/digitalSloth/go-zenon/blob/2835c436b197fece5c76adf4ba8dc1decca2e3ea/consensus/election.go#L150-L179">Election cutoff rule</a>
+        <a href="https://github.com/digitalSloth/go-zenon/blob/2835c436b197fece5c76adf4ba8dc1decca2e3ea/vm/constants/consensus.go#L14-L20">Tick parameters</a>
+        <a href="https://github.com/digitalSloth/go-zenon/blob/2835c436b197fece5c76adf4ba8dc1decca2e3ea/docker/devnet/genesis.json">Devnet genesis</a>
+        <a href="https://github.com/digitalSloth/go-zenon/blob/2835c436b197fece5c76adf4ba8dc1decca2e3ea/protocol/chain_bridge.go#L207-L234">Devnet fork rule</a>
+      </div>
+    </section>
+
+    <section class="section" id="election" aria-labelledby="election-heading">
+      <h2 id="election-heading">What an independent replay needs</h2>
+      <ol class="roadmap">
+        <li><p class="status">Anchor</p><div><h3>Fix network and activation context</h3><p>Select the genesis, an independently authenticated starting checkpoint, the node rules, and the activated StateRoot and Settlement profiles. The <code>v0.0.10-alphanet</code> release source lacks the experimental v3 StateRoot field used in this lab. The development branch and the release tag each have their own evidence requirements.</p></div></li>
+        <li><p class="status">Election</p><div><h3>Authenticate the complete election inputs</h3><p>For each tick, include the last Momentum strictly before the cutoff and evidence for its position on the parent branch. Recompute weights from the active Pillar registrations, all delegations and the backing ZNN balances at that snapshot. Individual proofs authenticate supplied leaves. The tree hashes raw storage keys, so proving a few leaves cannot establish that the complete registration and delegation sets were supplied. An authenticated full snapshot or a consensus-committed election dataset would supply the missing completeness evidence.</p></div></li>
+        <li><p class="status">Release</p><div><h3>Validate the eligible state and the fork policy</h3><p>Match the exact slot, producer address derived from the signing key, and each linked header through the required depth. Apply the selected network’s fork rule with a defined freshness and competing-branch policy. Refuse a checkpoint when the required chain context is unavailable. Bind the accepted Settlement entry and contract authorization to the resulting eligible root, then verify that the same proof binds the funded Bitcoin target and original signed transaction.</p></div></li>
+      </ol>
+      <div class="link-list">
+        <a href="https://github.com/zenon-network/go-zenon/blob/e8986a63f164259053e0342ceaf9a68cb85d649e/chain/nom/momentum.go#L32-L68">Alphanet release header</a>
+        <a href="https://github.com/digitalSloth/go-zenon/blob/2835c436b197fece5c76adf4ba8dc1decca2e3ea/chain/momentum/embedded.go#L13-L109">Pillar and delegation reads</a>
+        <a href="https://github.com/digitalSloth/go-zenon/blob/2835c436b197fece5c76adf4ba8dc1decca2e3ea/common/trie/momentum_fold.go#L16-L64">StateRoot key mapping</a>
+        <a href="https://github.com/edgepillar/zenon-spv/blob/9274ffbbfb5e360e7ec9676a35192dd482e6c15f/docs/closed-devnet-parent-oracle.md">Existing SPV comparison oracle</a>
+      </div>
+    </section>
+
+    <section class="section" id="authorization" aria-labelledby="authorization-heading">
+      <h2 id="authorization-heading">From one authorization to multiple vaults</h2>
+      <p class="section-intro">The fixture stores one binding under a fixed caller; its proof processes exactly three calls to that contract with zero deposits. The upstream SDK example provides caller-and-asset balance accounting and withdraws to Zenon L1. The foreign-release design adds its own authorization and replay rules.</p>
+      <p>The first multi-vault fixture should use two independently funded regtest outpoints and two distinct vault and asset scopes. Prove the debit or burn, the unique withdrawal identifier, the vault’s authorized asset and amount, and the specific recipient script. Fix the test asset-to-Bitcoin amount policy. Bind the source chain, Settlement domain, contract, Bitcoin network, funding outpoint and exact transaction to the release instance. Require both authorized releases and reject attempts to substitute another vault, asset, amount, recipient or outpoint, or to reuse a withdrawal identifier. Record the Bitcoin confirmation and applicable refund state for each funding output.</p>
+      <div class="link-list">
+        <a href="https://github.com/edgepillar/zenon-btc-vault/blob/6136c3e25c1f89faf7a38c0c91e09dc50dce0278/research/zeno-contract-authorization/contract/src/lib.rs">Current one-shot contract</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/blob/6136c3e25c1f89faf7a38c0c91e09dc50dce0278/research/zeno-validity-statement/proposal.go#L80-L105">Batch proof constraints</a>
+        <a href="https://github.com/Zeno-L2/zeno-contract-sdk-rs/blob/bc1548d75473797f24bb3eb79f5594969c596e39/examples/vault/src/lib.rs">SDK reference vault</a>
+        <a href="https://github.com/Zeno-L2/zeno-docs/blob/d74ba1fc4b01583af0daf33a2dedfc84ea2b9419/research/bridges.md#L73-L76">Outbox release design</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <a class="home" href="./"><span class="prompt" aria-hidden="true">&gt;_</span> Vault Research</a>
+    <a href="https://github.com/edgepillar/zenon-btc-vault-research">Site source</a>
+    <a href="#top">Back to top</a>
+  </footer>
+</body>
+</html>
