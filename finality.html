@@ -76,7 +76,17 @@
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46892305108/job/143499333897">Settlement and regtest run</a>
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46892305108/artifacts/15612472134">State proofs and payout receipt</a>
       </div>
-      <h3>Phase 2 and refund policy</h3>
+      <p>A separate Phase 1 run restored 107 blocks through its funding tip on a fresh Bitcoin Core node with wallet support disabled. It confirmed both original Taproot spends and their signed sponsor transactions before block 113.</p>
+      <div class="link-list">
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46928586296/job/143630602531">Wallet-disabled confirmation</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46928586296/artifacts/15634059434">Confirmation receipt</a>
+      </div>
+      <h3>Phase 2 capture and refund policy</h3>
+      <p>The new Phase 2 capture records seven admitted calls at Momentum 129. The checkpoint and original signed Bitcoin packages share one manifest. A separate runner checked the archive digests, replayed both authorization paths against the recorded roots and restored the Bitcoin funding tip. Both package checks passed without broadcast. Proof-bearing Settlement acceptance and confirmation of these two packages remain open.</p>
+      <div class="link-list">
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46930351236/job/143636947117">Phase 2 capture</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46933395653/job/143648312295">Independent preflight</a>
+      </div>
       <p>For Phase 2, the node must derive the batch from the next consecutive Settlement ordinals and bind the admitted deposit asset and amount for each payable call. The guest must replay the same inputs against the authenticated pre-state, including both successful authorizations and the refusals. The release instance must bind the resulting authorization to the source chain, Settlement domain, contract, Bitcoin network, funding outpoint and exact transaction. A later custody policy must account for the source deposit when the Bitcoin release confirms or its refund wins.</p>
       <div class="link-list">
         <a href="https://github.com/edgepillar/zenon-btc-vault/blob/6136c3e25c1f89faf7a38c0c91e09dc50dce0278/research/zeno-contract-authorization/contract/src/lib.rs">Current one-shot contract</a>

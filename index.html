@@ -132,10 +132,11 @@
       </div>
       <details class="earlier-evidence" id="multi-asset">
         <summary>Two funded vaults from Phase 1 Settlement to Bitcoin regtest</summary>
-        <p>Two callers deposited ZNN and QSR into separate vault records. The runner verified both authorizations against v3 Momentum state roots and confirmed the original 1,000,000- and 1,250,000-satoshi Taproot spends before their refund height.</p>
+        <p>Two callers deposited ZNN and QSR into separate vault records. The first Phase 1 run verified both authorizations against v3 Momentum state roots. A separate Phase 1 run restored its 107-block funding chain with wallet support disabled, then confirmed the original 1,000,000- and 1,250,000-satoshi Taproot spends and their signed sponsor transactions before the CSV refund height.</p>
         <div class="link-list">
           <a href="./finality.html#authorization">Read the result and trust assumptions</a>
           <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46892305108/job/143499333897">Phase 1 run</a>
+          <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46928586296/job/143630602531">Wallet-disabled confirmation</a>
         </div>
       </details>
       <details class="earlier-evidence">
@@ -211,7 +212,7 @@
         </li>
         <li>
           <p class="status">Research</p>
-          <div><h3>Prove multi-vault releases under independently verified Zenon finality</h3><p>The Phase 1 run connects two asset-scoped authorizations to confirmed Taproot payouts. The next gates are a payable, variable-length Phase 2 batch proof and authenticated inputs for independent Pillar election replay.</p><p><a href="./finality.html">Read the evidence requirements</a></p></div>
+          <div><h3>Prove multi-vault releases under independently verified Zenon finality</h3><p>A seven-call Phase 2 proposal now shares one capture with a Zenon checkpoint and two signed Bitcoin regtest packages. The separate preflight verified both authorization paths and checked both packages without broadcasting. Phase 2 proof acceptance and independent Pillar election replay remain open.</p><p><a href="./finality.html">Read the evidence requirements</a></p></div>
         </li>
       </ol>
     </section>
