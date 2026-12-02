@@ -95,13 +95,13 @@
           </div>
         </article>
         <article>
-          <p class="status status-review">Draft PR</p>
+          <p class="status status-verified">Regtest verified</p>
           <h3>Proof B core</h3>
-          <p>The draft binds a pre-registered key and instance to the release. Core checks passed. A separate replay verified the retained proof and rejected changed inputs.</p>
+          <p>The runner registered the Proof B instance and key before Settlement accepted batch 4 at Momentum 142 on the isolated devnet. After verifying Proof B, the runner submitted the original signed Taproot transaction. Bitcoin Core confirmed the exact bytes and a 1,000,000-satoshi payout in regtest block 107.</p>
           <div class="link-list">
-            <a href="https://github.com/edgepillar/zenon-btc-vault/pull/18">Proof B draft</a>
-            <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46820055303">Proof replay</a>
-            <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46820756817">Fresh end-to-end run</a>
+            <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46820756817#summary-143257103401">End-to-end release receipt</a>
+            <a href="https://github.com/edgepillar/zenon-btc-vault/pull/18">Draft PR #18</a>
+            <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46820055303">Retained proof replay</a>
           </div>
         </article>
         <article>
@@ -174,8 +174,8 @@
       <h2 id="roadmap-heading">What has to be proven next</h2>
       <ol class="roadmap">
         <li>
-          <p class="status status-review">In qualification</p>
-          <div><h3>Qualify the registered Proof B path</h3><p>Run a fresh devnet-to-regtest release from the draft PR and match the dependency revisions against the upstream audit scopes.</p></div>
+          <p class="status status-review">Audit required</p>
+          <div><h3>Verify Proof B dependency audit coverage</h3><p>Match the pinned gnark and gnark-crypto revisions and the Groth16 verification paths used in the release against the upstream audit scopes.</p></div>
         </li>
         <li>
           <p class="status">Audit required</p>
