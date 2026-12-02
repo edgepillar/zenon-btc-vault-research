@@ -81,15 +81,24 @@
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46928586296/job/143630602531">Wallet-disabled confirmation</a>
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46928586296/artifacts/15634059434">Confirmation receipt</a>
       </div>
-      <h3 id="phase-2-proof">Phase 2 Core proof</h3>
-      <p>The first seven-call payable proposal produced a 400,439,271-byte Ziren Core proof. The native verifier accepted the recorded journal and rejected a one-bit change to it. The recursive workflow verified the proof and tool digests before starting compression. Groth16 wrapping and proof-bearing Settlement acceptance remain open.</p>
+      <h3 id="phase-2-proof">Seven-call Phase 2 Settlement acceptance</h3>
+      <p>The first payable proposal produced a 400,439,271-byte Ziren Core proof. The recursive workflow compressed it to 290,588 bytes, verified the BN254 outer proof and produced a 256-byte Groth16 proof for the same journal. An independent Go verifier accepted the exact proof and rejected the wrong journal, mismatched guest profiles and a substituted proof.</p>
+      <p>Settlement on isolated chain-69 devnet accepted the proof-bearing submission for domain 1, Batch 4. One call consumed seven admitted inputs. The offline replay verified 31 signed Momentum headers and six Settlement state paths through the cut. The replay uses the pinned devnet branch and signer records.</p>
+      <dl class="record-data">
+        <div><dt>Accepted</dt><dd>Momentum 138 · receive code 1</dd></div>
+        <div><dt>Settlement cursor</dt><dd>Batch 4 to 5 · consumed count 4 to 11</dd></div>
+        <div><dt>Checkpoint</dt><dd>Eligible at 167 · cut at 197</dd></div>
+      </dl>
       <div class="link-list">
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46915638608/job/143588207221">Core proof and journal checks</a>
-        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46940295960/job/143672715849">Recursive proof workflow</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46940295960/job/143836806700">Groth16 producer</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46989755227/job/143853192694">Independent Groth16 verification</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46940295960/job/143851969290">Settlement acceptance and signed replay</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46940295960/artifacts/15662549729">Acceptance archive</a>
       </div>
       <h3>Paired Bitcoin capture and Core proof</h3>
       <p>A separate Phase 2 capture records seven admitted calls at Momentum 129. Its checkpoint and original signed Bitcoin packages share one manifest. A fresh runner checked the archive digests, replayed both authorization paths against the recorded roots and restored the Bitcoin funding tip. Both package checks passed without broadcast.</p>
-      <p>Ziren verified a 394,383,311-byte Core proof against the journal from this capture and rejected a one-bit change to the journal. The paired recursive workflow selected the verified proof and rechecked the capture before compression. Proof-bearing Settlement acceptance and confirmation of the paired Bitcoin payouts remain open.</p>
+      <p>Ziren verified a 394,383,311-byte Core proof against the journal from this capture and rejected a one-bit change to the journal. The paired recursive workflow selected the verified proof and rechecked the capture before compression. Settlement acceptance for this paired journal, Proof B for its authorizations and confirmation of the original signed Taproot payouts remain open.</p>
       <div class="link-list">
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46930351236/job/143636947117">Phase 2 capture</a>
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46933395653/job/143648312295">Independent preflight</a>

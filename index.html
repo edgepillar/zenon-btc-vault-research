@@ -130,6 +130,14 @@
           </div>
         </article>
       </div>
+      <details class="earlier-evidence" id="phase-2-acceptance" open>
+        <summary>Seven-call Phase 2 batch accepted on devnet</summary>
+        <p>Settlement accepted Batch 4 at Momentum 138 and advanced the consumed input count from 4 to 11. A separate offline verifier accepted the same 256-byte Groth16 proof. The paired Bitcoin payout experiment remains in progress.</p>
+        <div class="link-list">
+          <a href="./finality.html#phase-2-proof">Phase 2 result and checkpoint evidence</a>
+          <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46940295960/job/143851969290">Settlement acceptance</a>
+        </div>
+      </details>
       <details class="earlier-evidence" id="multi-asset">
         <summary>Two funded vaults from Phase 1 Settlement to Bitcoin regtest</summary>
         <p>Two callers deposited ZNN and QSR into separate vault records. The first Phase 1 run verified both authorizations against v3 Momentum state roots. A separate Phase 1 run restored its 107-block funding chain with wallet support disabled, then confirmed the original 1,000,000- and 1,250,000-satoshi Taproot spends and their signed sponsor transactions before the CSV refund height.</p>
@@ -212,7 +220,7 @@
         </li>
         <li>
           <p class="status">Research</p>
-          <div><h3>Prove multi-vault releases under independently verified Zenon finality</h3><p>Ziren verified Core proofs for two seven-call Phase 2 proposals. The second shares a capture with a Zenon checkpoint and two signed Bitcoin regtest packages that passed preflight. Phase 2 Settlement acceptance, confirmation of the paired payouts and independent Pillar election replay remain open.</p><p><a href="./finality.html#phase-2-proof">Phase 2 proof and capture evidence</a></p></div>
+          <div><h3>Prove multi-vault releases under independently verified Zenon finality</h3><p>Settlement accepted the first proof-bearing seven-call Phase 2 batch on isolated devnet. The second capture binds its own proof journal to two signed Bitcoin regtest packages. Its Settlement acceptance, Proof B, Bitcoin confirmations and independent Pillar election replay remain open.</p><p><a href="./finality.html#phase-2-proof">Phase 2 proof and capture evidence</a></p></div>
         </li>
       </ol>
     </section>
