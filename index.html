@@ -130,6 +130,14 @@
           </div>
         </article>
       </div>
+      <details class="earlier-evidence" id="multi-asset">
+        <summary>Two funded vaults from Phase 1 Settlement to Bitcoin regtest</summary>
+        <p>Two callers deposited ZNN and QSR into separate vault records. The runner verified both authorizations against v3 Momentum state roots and confirmed the original 1,000,000- and 1,250,000-satoshi Taproot spends before their refund height.</p>
+        <div class="link-list">
+          <a href="./finality.html#authorization">Read the result and trust assumptions</a>
+          <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46892305108/job/143499333897">Phase 1 run</a>
+        </div>
+      </details>
       <details class="earlier-evidence">
         <summary>Earlier devnet checkpoint evidence</summary>
         <p>The first native checkpoint run confirmed a 999,000-satoshi payout in regtest block 103. It selected Momentum 159 and waited through 30 successors. A separate replay verified 31 Momentum signatures and six Settlement state paths.</p>
@@ -203,7 +211,7 @@
         </li>
         <li>
           <p class="status">Research</p>
-          <div><h3>Use independently verifiable Zenon finality</h3><p>The WASM fixture verifies two asset-scoped authorizations. Independent election replay and end-to-end Settlement-to-regtest verification remain open.</p><p><a href="./finality.html">Read the contract result and evidence requirements</a></p></div>
+          <div><h3>Prove multi-vault releases under independently verified Zenon finality</h3><p>The Phase 1 run connects two asset-scoped authorizations to confirmed Taproot payouts. The next gates are a payable, variable-length Phase 2 batch proof and authenticated inputs for independent Pillar election replay.</p><p><a href="./finality.html">Read the evidence requirements</a></p></div>
         </li>
       </ol>
     </section>

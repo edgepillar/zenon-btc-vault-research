@@ -27,7 +27,7 @@
 
   <main id="main" class="wrap">
     <header class="section" aria-labelledby="title">
-      <p class="label scope">Source review · <time datetime="2026-12-02">2 Dec 2026</time></p>
+      <p class="label scope">Devnet result and source review · <time datetime="2026-12-02">2 Dec 2026</time></p>
       <h1 id="title">Zenon <span>finality and authorization</span></h1>
       <p class="section-intro">The Vault’s devnet runner checks signed Momentum headers and Settlement state. An independent release verifier also needs evidence that the signers were elected on the selected chain and that the release anchor satisfies that network’s fork policy.</p>
     </header>
@@ -64,15 +64,24 @@
     <section class="section" id="authorization" aria-labelledby="authorization-heading">
       <h2 id="authorization-heading">From one authorization to multiple vaults</h2>
       <p class="section-intro">The original fixture stores one binding under a fixed caller. Its proof processes exactly three calls to that contract with zero deposits. The upstream SDK example provides caller-and-asset balance accounting and withdraws to Zenon L1. The foreign-release design adds its own authorization and replay rules.</p>
-      <p>A separate WASM fixture runs against the pinned devnet executor in the SDK harness. It accepted two callers' registrations with distinct assets and outpoints, authorized each record once, and refused altered terms, foreign callers and repeat authorization. The test ends at the contract state transition.</p>
+      <p>The hosted Phase 1 run funded two Taproot outpoints in Bitcoin Core regtest. Two callers registered them with ZNN and QSR deposits under the fixture's one-base-unit-per-satoshi rule. The runner verified the immutable WASM and the owner, asset, amount, recipient and one-time authorization paths for each accepted batch against its eligible v3 Momentum state root. The foreign-owner, wrong-asset and replay calls reverted.</p>
+      <dl class="record-data">
+        <div><dt>ZNN vault</dt><dd>Batch 8 · 1,000,000 sats · regtest block 109</dd></div>
+        <div><dt>QSR vault</dt><dd>Batch 9 · 1,250,000 sats · regtest block 110</dd></div>
+        <div><dt>CSV refund height</dt><dd>Regtest block 113 for both outpoints</dd></div>
+      </dl>
+      <p>Bitcoin Core confirmed the exact registered transaction bytes before the refund height. The run uses the isolated devnet's local Momentum checkpoints and Phase 1 executor attestations. Deposits remain in contract custody. Refund reconciliation, Phase 2 validity and independent Zenon consensus finality remain open.</p>
       <div class="link-list">
-        <a href="https://github.com/edgepillar/zenon-btc-vault/pull/19">Draft multi-asset contract PR</a>
-        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46871692363/job/143427236316">WASM execution result</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/tree/063eb81102b4646d49fed1cde66925f6e7123e44/research/zeno-multi-asset-vault">Exact run source</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46892305108/job/143499333897">Settlement and regtest run</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46892305108/artifacts/15612472134">State proofs and payout receipt</a>
       </div>
-      <p class="section-intro">The first end-to-end multi-vault run should use two independently funded regtest outpoints and two distinct vault and asset scopes. Prove the debit or burn, the unique withdrawal identifier, the vault’s authorized asset and amount, and the specific recipient script. Fix the test asset-to-Bitcoin amount policy. Bind the source chain, Settlement domain, contract, Bitcoin network, funding outpoint and exact transaction to the release instance. Require both authorized releases and reject attempts to substitute another vault, asset, amount, recipient or outpoint, or to reuse a withdrawal identifier. Record the Bitcoin confirmation and applicable refund state for each funding output.</p>
+      <h3>Phase 2 and refund policy</h3>
+      <p>For Phase 2, the node must derive the batch from the next consecutive Settlement ordinals and bind the admitted deposit asset and amount for each payable call. The guest must replay the same inputs against the authenticated pre-state, including both successful authorizations and the refusals. The release instance must bind the resulting authorization to the source chain, Settlement domain, contract, Bitcoin network, funding outpoint and exact transaction. A later custody policy must account for the source deposit when the Bitcoin release confirms or its refund wins.</p>
       <div class="link-list">
         <a href="https://github.com/edgepillar/zenon-btc-vault/blob/6136c3e25c1f89faf7a38c0c91e09dc50dce0278/research/zeno-contract-authorization/contract/src/lib.rs">Current one-shot contract</a>
         <a href="https://github.com/edgepillar/zenon-btc-vault/blob/6136c3e25c1f89faf7a38c0c91e09dc50dce0278/research/zeno-validity-statement/proposal.go#L80-L105">Batch proof constraints</a>
+        <a href="https://github.com/Zeno-L2/zeno-executor/blob/a14bf0e08dad8eabeb1a0e0add9bbaf1e2adac9f/internal/ledger/decode.go#L114-L124">Native payable call decoding</a>
         <a href="https://github.com/Zeno-L2/zeno-contract-sdk-rs/blob/bc1548d75473797f24bb3eb79f5594969c596e39/examples/vault/src/lib.rs">SDK reference vault</a>
         <a href="https://github.com/Zeno-L2/zeno-docs/blob/d74ba1fc4b01583af0daf33a2dedfc84ea2b9419/research/bridges.md#L73-L76">Outbox release design</a>
       </div>
