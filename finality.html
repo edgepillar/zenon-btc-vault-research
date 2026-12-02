@@ -87,11 +87,14 @@
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46915638608/job/143588207221">Core proof and journal checks</a>
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46940295960/job/143672715849">Recursive proof workflow</a>
       </div>
-      <h3>Paired Bitcoin capture and refund policy</h3>
-      <p>A separate Phase 2 capture records seven admitted calls at Momentum 129. Its checkpoint and original signed Bitcoin packages share one manifest. A fresh runner checked the archive digests, replayed both authorization paths against the recorded roots and restored the Bitcoin funding tip. Both package checks passed without broadcast. This capture has its own proof journal, and confirmation of its two payouts remains open.</p>
+      <h3>Paired Bitcoin capture and Core proof</h3>
+      <p>A separate Phase 2 capture records seven admitted calls at Momentum 129. Its checkpoint and original signed Bitcoin packages share one manifest. A fresh runner checked the archive digests, replayed both authorization paths against the recorded roots and restored the Bitcoin funding tip. Both package checks passed without broadcast.</p>
+      <p>Ziren verified a 394,383,311-byte Core proof against the journal from this capture and rejected a one-bit change to the journal. The paired recursive workflow selected the verified proof and rechecked the capture before compression. Proof-bearing Settlement acceptance and confirmation of the paired Bitcoin payouts remain open.</p>
       <div class="link-list">
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46930351236/job/143636947117">Phase 2 capture</a>
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46933395653/job/143648312295">Independent preflight</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46933478832/job/143648633891">Paired Core proof</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46978917384/job/143814148998">Paired recursive proof workflow</a>
       </div>
       <p>For Phase 2, the node must derive the batch from the next consecutive Settlement ordinals and bind the admitted deposit asset and amount for each payable call. The guest must replay the same inputs against the authenticated pre-state, including both successful authorizations and the refusals. The release instance must bind the resulting authorization to the source chain, Settlement domain, contract, Bitcoin network, funding outpoint and exact transaction. A later custody policy must account for the source deposit when the Bitcoin release confirms or its refund wins.</p>
       <div class="link-list">
