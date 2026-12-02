@@ -16,8 +16,8 @@ archived and live results separately, and keep test scope and
 outstanding gates visible. Publish English copy using the public
 edgepillar identity.
 
-For a CSS change, set the `styles.css?v=` value to the first 12
-hexadecimal characters of its SHA-256. Preview in a local HTTP server.
+For a CSS change, set the `styles.css?v=` value on each page to the first
+12 hexadecimal characters of its SHA-256. Preview in a local HTTP server.
 Check the release trace with keyboard and pointer input at desktop and
 mobile widths. After deployment, check that the public HTML and CSS
 match the published revision.

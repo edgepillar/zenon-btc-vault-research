@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0a0e0b">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="A source review of BABE verifier compatibility, storage and dispute timing for the registered Zenon Bitcoin Vault release proof.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>BABE and Proof B / edgepillar research</title>
+  <link rel="canonical" href="https://edgepillar.com/zenon-btc-vault-research/babe.html">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css?v=f180b6e12d2d">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="home" href="./"><span class="prompt" aria-hidden="true">&gt;_</span> Vault Research</a>
+    <nav aria-label="Study sections">
+      <a href="#compatibility">Compatibility</a>
+      <a href="#cost">Cost</a>
+      <a href="#qualification">Qualification</a>
+    </nav>
+    <a class="header-source" href="https://github.com/edgepillar/zenon-btc-vault/pull/18">Proof B source</a>
+  </header>
+
+  <main id="main" class="wrap">
+    <header class="section" aria-labelledby="title">
+      <p class="label scope">Source review · <time datetime="2026-12-02">2 Dec 2026</time></p>
+      <h1 id="title">BABE <span>and Proof B</span></h1>
+      <p class="section-intro">The published BABE verifier relation cannot accept the registered Proof B as it stands. Its reported storage and timing figures describe a different proof and transaction graph. Vault-specific BABE execution and resource use remain unmeasured.</p>
+    </header>
+
+    <section class="section" id="compatibility" aria-labelledby="compatibility-heading">
+      <h2 id="compatibility-heading">Verifier compatibility</h2>
+      <p class="section-intro">The native release used a 196-byte compressed gnark BN254 proof and a 560-byte verification key. The proof carries one Pedersen commitment and a proof of knowledge in addition to the three Groth16 points. The verifier derives an extra field element from the commitment transcript and checks the proof of knowledge. BABE’s published relation uses three points and precomputes the terms determined by the verification key and public statement during setup. The commitment check would have to be enforced inside a compatible outer proof or by a verifier that explicitly supports it.</p>
+      <div class="link-list">
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46820756817/job/143257103401">Vault regtest run</a>
+        <a href="https://github.com/Consensys-Incorporated/gnark/blob/6c651a19662077489e8ac7a4b356d05a45a2ca46/backend/groth16/bn254/verify.go#L38-L112">Pinned gnark verifier</a>
+        <a href="https://opencryptology.org/2026/065/versions/20261114T034453Z.pdf#page=7">BABE relation</a>
+      </div>
+      <div class="detail-grid section-intro">
+        <article>
+          <h3>Babylon g16 baseline</h3>
+          <p>The repository snapshots the BitVM Alliance’s Boolean Groth16 verifier. Its full pairing circuit and half-gate benchmark are the BitVM3 baseline in this comparison.</p>
+          <a href="https://github.com/babylonlabs-io/g16/blob/0834f30d37c143b322de4f37505ef968d23c6b7c/README.md">Pinned g16 README</a>
+        </article>
+        <article>
+          <h3>GOAT deferred binding</h3>
+          <p>The public BABE derivative consumes an Arkworks three-point proof with two fixed Ziren public inputs and one dynamic digest. The registered Vault circuit exposes two instance limbs and uses the gnark commitment extension. The GOAT end-to-end test at the node’s dependency revision is ignored by default and requires matching fixture artifacts.</p>
+          <div class="link-list">
+            <a href="https://github.com/GOATNetwork/bitvm-node/blob/68cc00b92e96bfcdd8443561d38a012d5de9a955/Cargo.toml#L114-L117">Node dependency pin</a>
+            <a href="https://github.com/GOATNetwork/bitvm-gc/blob/8e9a7aceb9d3b016d31eccb64c1fcf51fc139704/verifiable-circuit-babe/src/utils.rs#L10-L34">Input layout</a>
+            <a href="https://github.com/GOATNetwork/bitvm-gc/blob/8e9a7aceb9d3b016d31eccb64c1fcf51fc139704/babe-programs/soldering/host/tests/babe_e2e.rs">Test scope</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="cost" aria-labelledby="cost-heading">
+      <h2 id="cost-heading">Published cost and timing</h2>
+      <div class="detail-grid section-intro">
+        <article>
+          <h3>BABE paper</h3>
+          <p>The authors report 22.16 MiB per retained setup artifact, about 175 ms to set up and 127 ms to open one instance under honest setup. Their cut-and-choose configuration with 2,268 candidates and four retained instances took 97 seconds on one machine with 1.83 GB peak RAM and 0.59 seconds of evaluation. The setup-soundness bound is about 2<sup>−40</sup> for this configuration. Network time is excluded.</p>
+          <p>The three dispute transactions in their honest-setup experiment total 26,789 vB. That total covers Assert, ChallengeAssert and WronglyChallenged.</p>
+          <a href="https://opencryptology.org/2026/065/versions/20261114T034453Z.pdf#page=47">Paper §9, Tables 1 and 2</a>
+        </article>
+        <article>
+          <h3>GOAT experiment</h3>
+          <p>The authors report about 6.4 GiB of retained prover data at 181 candidates and seven finalized instances, plus 6.7 GB of shared circuit files. A prover hosting both would use about 12.6 GiB before temporary files. Their reported peak RAM for cut-and-choose ranged from 11.63 to 15.26 GiB across the tested batch sizes. These figures describe the deferred-binding experiment.</p>
+          <a href="https://hackmd.io/@goatresearch/HkKp2g1Zfl">GOAT measurements §3.6</a>
+        </article>
+      </div>
+      <p>Babylon’s published vault profile allows 432 Bitcoin blocks for challenges and 108 blocks for a disputed claimer response. The current Vault regtest refunds at funding height plus six and requires confirmation before that height. The documented BABE-based payout graph would require a new refund and challenge policy.</p>
+      <div class="link-list">
+        <a href="https://docs.babylonlabs.io/trustless-bitcoin-vault/testnet-info/protocol-parameters/#redemption-timelocks">Babylon timelocks</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/blob/6136c3e25c1f89faf7a38c0c91e09dc50dce0278/regtest_taproot.py#L25">Vault CSV profile</a>
+      </div>
+    </section>
+
+    <section class="section" id="qualification" aria-labelledby="qualification-heading">
+      <h2 id="qualification-heading">What a Vault test must preserve</h2>
+      <p class="section-intro">A candidate must verify the accepted Settlement state and authorization paths, bind the funded Bitcoin target and exact signed transaction digest, and preserve the configured checkpoint checks. The three-point batch execution proof alone covers only the first stage of the release. Integration requires independently verified audit coverage and compatible licensing for the selected revisions, followed by a regtest of the full payout and dispute graph. Measure retained data, peak temporary storage, setup, and dispute costs against that graph.</p>
+      <a href="https://github.com/edgepillar/zenon-btc-vault/blob/6136c3e25c1f89faf7a38c0c91e09dc50dce0278/docs/architecture-decisions.md">Registered release boundaries</a>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <a class="home" href="./"><span class="prompt" aria-hidden="true">&gt;_</span> Vault Research</a>
+    <a href="https://github.com/edgepillar/zenon-btc-vault-research">Site source</a>
+    <a href="#top">Back to top</a>
+  </footer>
+</body>
+</html>
