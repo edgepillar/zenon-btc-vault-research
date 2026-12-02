@@ -122,10 +122,11 @@
         <article>
           <p class="status">Archived experiment</p>
           <h3>Witness-encrypted release</h3>
-          <p>The archived lab run opened a Praxis ciphertext, recovered the original signed transaction and confirmed it in Bitcoin regtest. Production security remains open.</p>
+          <p>The archived lab run opened a Praxis ciphertext and confirmed the recovered transaction in Bitcoin regtest. A separate offline replay verified Proof B and checked the exact signed transaction against the recorded regtest block. Production security remains open.</p>
           <div class="link-list">
             <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46727004272/job/143054052866">Regtest release</a>
-            <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46797083700/job/143173758685">Independent replay</a>
+            <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46797083700/job/143173758685">Proof and payout replay</a>
+            <a href="https://github.com/edgepillar/zenon-btc-vault/blob/ae47f0d916e718008da5e4bcacdff70934a5b9f5/.github/scripts/fetch-accepted-release.sh#L111-L129">Replay inputs</a>
           </div>
         </article>
       </div>
