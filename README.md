@@ -10,9 +10,11 @@ is the source for release status and test evidence.
 
 Update the Evidence and Roadmap sections in `index.html` for a
 verified milestone. Link the exact PR, commit or Actions run and
-advance the review date after checking all statuses. Identify archived
-and live results separately, and keep test scope and outstanding gates
-visible. Publish English copy using the public edgepillar identity.
+advance the review date after checking all statuses. Keep the release
+trace and the Proof B record tied to the same run receipt. Identify
+archived and live results separately, and keep test scope and
+outstanding gates visible. Publish English copy using the public
+edgepillar identity.
 
 For a CSS change, set the `styles.css?v=` value to the first 12
 hexadecimal characters of its SHA-256. Preview in a local HTTP server.
