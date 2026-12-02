@@ -3,134 +3,212 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A research brief on Zenon withdrawal proofs, Bitcoin vault release, and the feasibility of Praxis witness encryption.">
-  <meta name="color-scheme" content="light">
-  <title>Zenon Bitcoin Vault · Research Brief</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0a0e0b">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="A research lab for connecting Zenon Settlement proofs to a fixed-recipient Bitcoin Taproot vault.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Zenon Bitcoin Vault / edgepillar research</title>
+  <link rel="canonical" href="https://edgepillar.com/zenon-btc-vault-research/">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css?v=58a1e1abd9a3">
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="header">
-    <div class="shell header-inner">
-      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span> Zenon Bitcoin Vault</a>
-      <nav aria-label="On this page">
-        <a href="#design">Design</a>
-        <a href="#praxis">Praxis</a>
-        <a href="#roadmap">Roadmap</a>
-        <a href="#sources">Sources</a>
-      </nav>
-    </div>
+
+  <header class="site-header wrap">
+    <a class="home" href="https://edgepillar.com/" aria-label="edgepillar home">
+      <span class="prompt" aria-hidden="true">&gt;_</span> edgepillar
+    </a>
+    <nav aria-label="Research sections">
+      <a href="#design">Design</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#praxis">Praxis</a>
+      <a href="#roadmap">Roadmap</a>
+    </nav>
+    <a class="header-source" href="https://github.com/edgepillar/zenon-btc-vault">GitHub</a>
   </header>
 
   <main id="main">
-    <section class="hero" id="top" aria-labelledby="title">
-      <div class="shell hero-grid">
+    <section class="hero wrap" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="label scope"><span class="signal" aria-hidden="true"></span> Devnet / Bitcoin regtest</p>
+        <h1 id="title">Zenon<br><span>Bitcoin Vault</span></h1>
+        <p class="hero-lede">Can a verified Zenon withdrawal release Bitcoin to a predetermined recipient?</p>
+        <p class="hero-context">The prototype connects an accepted Zeno batch to the exact signed payout in Bitcoin Core regtest. All test funds and keys are synthetic.</p>
+        <div class="hero-links">
+          <a class="button" href="#evidence">See the evidence</a>
+          <a class="button button-secondary" href="https://github.com/edgepillar/zenon-btc-vault">Explore the repository</a>
+        </div>
+      </div>
+
+      <figure class="release-trace" aria-labelledby="trace-heading">
+        <figcaption class="trace-header">
+          <span id="trace-heading" class="label">Release trace</span>
+          <span class="trace-caption" aria-hidden="true">ZENO / BTC</span>
+        </figcaption>
+        <div class="trace-stages">
+          <details class="trace-stage" name="release-trace" open>
+            <summary>
+              <span class="trace-node" aria-hidden="true"></span>
+              <span><span class="label trace-label">Zeno devnet</span><strong>Settlement</strong></span>
+              <span class="trace-toggle" aria-hidden="true"></span>
+            </summary>
+            <p>Proof A checks batch execution. Settlement records the accepted batch. A checkpoint replay checks signed Momentum headers and state paths.</p>
+          </details>
+          <details class="trace-stage" name="release-trace">
+            <summary>
+              <span class="trace-node" aria-hidden="true"></span>
+              <span><span class="label trace-label">Off-chain verification</span><strong>Proof B</strong></span>
+              <span class="trace-toggle" aria-hidden="true"></span>
+            </summary>
+            <p>The release verifier checks the proof against the original instance and verifying key. The instance binds the authorized target and signed transaction digest.</p>
+          </details>
+          <details class="trace-stage trace-bitcoin" name="release-trace">
+            <summary>
+              <span class="trace-node" aria-hidden="true"></span>
+              <span><span class="label trace-label">Bitcoin Core</span><strong>Taproot payout</strong></span>
+              <span class="trace-toggle" aria-hidden="true"></span>
+            </summary>
+            <p>The runner checks the funding block and the refund window, then broadcasts the registered transaction with a sponsored fee. It compares the mined bytes with the original.</p>
+          </details>
+        </div>
+      </figure>
+    </section>
+
+    <section class="section wrap" id="evidence" aria-labelledby="evidence-heading">
+      <header class="section-heading">
         <div>
-          <p class="eyebrow">Research brief <span>·</span> November 2026</p>
-          <h1 id="title">Zenon<br>Bitcoin Vault</h1>
-          <p class="lede">Can a verified Zenon withdrawal release Bitcoin to a predetermined recipient?</p>
-          <p class="intro">The first experiment uses a single fixed-output vault, synthetic withdrawal claims, and Bitcoin Core regtest.</p>
-          <div class="hero-links">
-            <a class="button" href="#roadmap">Explore the roadmap <span aria-hidden="true">↓</span></a>
-            <a class="quiet-link" href="#sources">Read the sources <span aria-hidden="true">↗</span></a>
+          <p class="label section-label">Evidence</p>
+          <h2 id="evidence-heading">What the lab has shown</h2>
+        </div>
+        <p class="reviewed">Reviewed <time datetime="2026-12-02">2 Dec 2026</time></p>
+      </header>
+      <div class="evidence-grid">
+        <article>
+          <p class="status status-verified">Merged to main</p>
+          <h3>Taproot vault</h3>
+          <p>Bitcoin Core 32.1 regtest passed for cooperative MuSig2, the relative CSV refund, sponsored TRUC spends, RBF, and reorg rejection.</p>
+          <div class="link-list">
+            <a href="https://github.com/edgepillar/zenon-btc-vault/pull/17">Sprint A changes</a>
+            <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46819172470">Regtest on main</a>
           </div>
+        </article>
+        <article>
+          <p class="status status-review">Draft PR</p>
+          <h3>Proof B core</h3>
+          <p>The draft binds a pre-registered key and instance to the release. Core checks passed. A separate replay verified the retained proof and rejected changed inputs.</p>
+          <div class="link-list">
+            <a href="https://github.com/edgepillar/zenon-btc-vault/pull/18">Proof B draft</a>
+            <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46820055303">Proof replay</a>
+            <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46820756817">Fresh end-to-end run</a>
+          </div>
+        </article>
+        <article>
+          <p class="status">Archived experiment</p>
+          <h3>Witness-encrypted release</h3>
+          <p>The archived lab run opened a Praxis ciphertext, recovered the original signed transaction and confirmed it in Bitcoin regtest. Production security remains open.</p>
+          <div class="link-list">
+            <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46727004272/job/143054052866">Regtest release</a>
+            <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46797083700/job/143173758685">Independent replay</a>
+          </div>
+        </article>
+      </div>
+      <details class="earlier-evidence">
+        <summary>Earlier devnet checkpoint evidence</summary>
+        <p>The first native checkpoint run confirmed a 999,000-satoshi payout in regtest block 103. It selected Momentum 159 and waited through 30 successors. A separate replay verified 31 Momentum signatures and six Settlement state paths.</p>
+        <div class="link-list">
+          <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46115346873#summary-140887845505">Original regtest payout</a>
+          <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46117123125#summary-140896268058">Signed checkpoint replay</a>
         </div>
-        <figure class="flow">
-          <figcaption>Proposed release path</figcaption>
-          <ol>
-            <li><span class="flow-type">Zenon</span><strong>Withdrawal authorization</strong><span>Accepted event, amount, recipient, and proof context</span></li>
-            <li><span class="flow-type">Off-chain</span><strong>Conditional release</strong><span>A verified statement unlocks the pre-signed spend</span></li>
-            <li><span class="flow-type">Bitcoin</span><strong>Fixed-output payment</strong><span>Bitcoin enforces the signature and spending conditions</span></li>
-          </ol>
-          <p class="flow-note"><span aria-hidden="true">↳</span> A separate timelock governs the refund path.</p>
-        </figure>
+      </details>
+    </section>
+
+    <section class="section wrap" id="design" aria-labelledby="design-heading">
+      <p class="label section-label">Vault design</p>
+      <h2 id="design-heading">The signature fixes the destination.</h2>
+      <p class="section-intro">A Zeno contract commits to one Bitcoin output. The release runner checks the batch, the checkpoint and the proof before it broadcasts the transaction. Bitcoin Core enforces the spending conditions and confirms the output.</p>
+      <div class="detail-grid">
+        <article>
+          <h3>Withdrawal evidence</h3>
+          <p>The Ziren guest proves three Zeno calls and their batch transition. The devnet Settlement overlay verifies the Groth16 proof. The runner checks the stored authorization against the accepted state and eligible checkpoint.</p>
+          <a href="https://github.com/edgepillar/zenon-btc-vault/blob/e897ff850c35bddc57e8e094db10f45b7ab9dbdf/research/zeno-validity-devnet/README.md">Devnet execution and Settlement evidence</a>
+        </article>
+        <article>
+          <h3>Release and refund</h3>
+          <p>The cooperative path uses 2-of-2 MuSig2. The depositor can use the relative CSV refund after its delay. A fully signed transaction is already spendable by anyone who holds the bytes. Protecting that capability is a separate requirement.</p>
+          <a href="https://github.com/edgepillar/zenon-btc-vault/blob/4282af798adec57c86766142143021d65ae3f49a/docs/withdrawal-policy.md#taproot-regtest-profile">Taproot spending policy</a>
+        </article>
       </div>
     </section>
 
-    <section class="section shell" id="design" aria-labelledby="design-heading">
-      <div class="section-label"><span class="rule"></span> Vault design</div>
-      <div class="section-body">
-        <h2 id="design-heading">A proof can release a spend. The signature fixes where it goes.</h2>
-        <p class="section-lede">The prototype targets one Bitcoin output and one recipient. Its mock checks the withdrawal record and releases a previously signed transaction. Bitcoin Core checks the signature, payout, and timelock rules on regtest.</p>
-        <div class="boundary">
-          <article>
-            <h3>Withdrawal evidence</h3>
-            <p>A Momentum commitment can establish that a block is included under a supplied header. A production exit also needs proof that the withdrawal was accepted under the intended rules and belongs to the history the verifier treats as final. The experimental Zeno state-root path helps establish state inclusion under a verified header.</p>
-            <a href="https://github.com/edgepillar/zenon-spv/blob/main/docs/verification-contract.md">Zenon SPV verification contract <span aria-hidden="true">↗</span></a>
-          </article>
-          <article>
-            <h3>Setup and refund</h3>
-            <p>A completed pre-signed transaction is already a spending capability. Deleting signing keys leaves existing copies usable. A future encrypted-release setup needs a credible way to protect that capability and verify the encrypted payload. Release and refund must also remain consistent if either path is delayed.</p>
-            <a href="https://bips.dev/65/">Bitcoin timelock rules <span aria-hidden="true">↗</span></a>
-          </article>
-        </div>
-        <aside class="callout"><strong>Regtest evidence.</strong> The main baseline passed on Bitcoin Core 32.1. The draft registration and CPFP changes passed 27 unit tests and both integration fixtures. These runs use synthetic funds, one isolated Bitcoin node, and a cleartext mock release. Binding a verified Zenon withdrawal to a Bitcoin payout and implementing witness encryption remain research milestones. <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/45435279766">Main baseline</a> · <a href="https://github.com/edgepillar/zenon-btc-vault/pull/3">Draft PR</a> · <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/45735694490">Draft CI</a></aside>
-      </div>
-    </section>
-
-    <section class="praxis-section" id="praxis" aria-labelledby="praxis-heading">
-      <div class="shell section">
-        <div class="section-label"><span class="rule"></span> Cryptography</div>
-        <div class="section-body">
-          <h2 id="praxis-heading">Where Praxis fits</h2>
-          <p class="section-lede">Praxis is a witness-encryption proposal by David Tse, Nikhil Vanjani, and Psi Vesely. For the paper’s BN254 example, a Groth16 proof accepted for the selected public input can serve as a decryption witness. A vault could use that capability to release a narrowly scoped spending authorization.</p>
-          <dl class="metrics" aria-label="Praxis estimates at the paper's 100-bit target">
-            <div><dt>Ciphertext</dt><dd>7.88 <small>GiB</small></dd></div>
-            <div><dt>Encryption</dt><dd>2<sup>34.2</sup></dd><dd class="metric-unit">base-field multiplications</dd></div>
-            <div><dt>Expected decryption</dt><dd>2<sup>33</sup></dd><dd class="metric-unit">base-field multiplications</dd></div>
-          </dl>
-          <p class="caption">Praxis paper estimates at its stated 100-bit target. Proof generation is additional. The paper counts arithmetic operations and excludes point compression, hashing, and memory traffic.</p>
-          <p>The extraction result relies on the paper’s group and random-oracle models and its Module-SIS assumption. The Groth16 example also depends on honest setup and correct encoding of the verifier. The Lean formalization covers the stated model, with the verifier encoding outside its scope.</p>
-          <p class="citations"><a href="https://arxiv.org/pdf/2611.28552v1#page=35">Praxis §6 <span aria-hidden="true">↗</span></a><a href="https://github.com/psivesely/praxis-lean#readme">Lean formalization <span aria-hidden="true">↗</span></a></p>
+    <section class="praxis" id="praxis" aria-labelledby="praxis-heading">
+      <div class="section wrap">
+        <div class="praxis-layout">
+          <div>
+            <p class="label section-label">Witness encryption</p>
+            <h2 id="praxis-heading">Where Praxis fits</h2>
+            <p class="section-intro">Praxis proposes using a proof for a specified statement as a decryption witness. The vault experiment uses this idea to connect Proof B to a specific Bitcoin payout.</p>
+            <p>The paper's extraction result uses group and random-oracle models and a Module-SIS assumption. The Groth16 example also depends on setup and verifier encoding. The archive preserves our implementation experiments, measurements and limits.</p>
+            <div class="link-list">
+              <a href="https://eprint.iacr.org/2026/2971">Praxis paper</a>
+              <a href="https://github.com/psivesely/praxis-lean#readme">Lean formalization</a>
+              <a href="https://github.com/edgepillar/zenon-btc-vault/tree/c735e313f08854c14b393a3e3be4f584f6209bd6">Frozen lab archive</a>
+            </div>
+          </div>
+          <aside class="paper-panel" aria-labelledby="paper-heading">
+            <h3 id="paper-heading" class="label">Paper estimates</h3>
+            <dl>
+              <div><dt>Ciphertext</dt><dd>7.88 <small>GiB</small></dd></div>
+              <div><dt>Encryption</dt><dd>2<sup>34.2</sup></dd></div>
+              <div><dt>Expected opening</dt><dd>2<sup>33</sup></dd></div>
+            </dl>
+            <p>BN254 example at the paper's stated 100-bit target. The last two rows count base-field multiplications. Proof generation, compression, hashing and memory traffic are additional. <a href="https://arxiv.org/pdf/2611.28552v1#page=35">Praxis §6</a></p>
+          </aside>
         </div>
       </div>
     </section>
 
-    <section class="section shell" id="roadmap" aria-labelledby="roadmap-heading">
-      <div class="section-label"><span class="rule"></span> Roadmap</div>
-      <div class="section-body">
-        <h2 id="roadmap-heading">What would justify the next step?</h2>
-        <ol class="roadmap">
-          <li>
-            <div><h3>Verify the fixed-recipient Bitcoin flow</h3><span class="status">Regtest passed</span></div>
-            <p>The baseline confirms the signed payout and the timelocked refund. The draft fee experiment registers and releases the exact zero-fee parent, publishes it with a fresh fee child, and observes both replacement orders at or after refund maturity.</p>
-          </li>
-          <li>
-            <div><h3>Verify a Zeno devnet withdrawal</h3><span class="status">Proof replay passed</span></div>
-            <p>The draft fixture replays the Settlement state and outbox proofs for a 0.4 ZNN withdrawal in devnet batch 5. It refuses the early checkpoint at Momentum 111 and accepts the proof at Momentum 115 under the selected devnet checkpoint policy. <a href="https://github.com/edgepillar/zenon-btc-vault/blob/8b47e415553a3cde37b6524b21ab0833ac11479c/research/zeno-withdrawal/evidence.json">Evidence fixture</a> · <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/45747504011">Offline replay</a></p>
-          </li>
-          <li>
-            <div><h3>Define when withdrawal evidence is final</h3><span class="status">Open</span></div>
-            <p>Specify the verifier’s rules for producer authorization, fork selection, and irreversible release. Exercise stale and conflicting views and show how refund and release are reconciled.</p>
-          </li>
-          <li>
-            <div><h3>Evaluate encrypted release</h3><span class="status">Open</span></div>
-            <p>Require reproducible encryption and decryption, a checked verifier encoding, and an end-to-end measurement of proof generation, runtime, and ciphertext availability. Compare with BABE or BitVM for the same withdrawal and trust model.</p>
-          </li>
-        </ol>
-        <p class="caption">The roadmap covers a fixed-recipient vault. A transferable BTC peg introduces recipient selection, liquidity, and issuance and redemption accounting.</p>
-      </div>
+    <section class="section wrap" id="roadmap" aria-labelledby="roadmap-heading">
+      <p class="label section-label">Roadmap</p>
+      <h2 id="roadmap-heading">What has to be proven next</h2>
+      <ol class="roadmap">
+        <li>
+          <p class="status status-review">In qualification</p>
+          <div><h3>Qualify the registered Proof B path</h3><p>Run a fresh devnet-to-regtest release from the draft PR and match the dependency revisions against the upstream audit scopes.</p></div>
+        </li>
+        <li>
+          <p class="status">Audit required</p>
+          <div><h3>Use a 32-byte Schnorr adaptor secret</h3><p>Confirm audit coverage of adaptor signing and MuSig2 nonce handling before integration. Define how the encrypted secret is shown to match its public adaptor point.</p></div>
+        </li>
+        <li>
+          <p class="status">Research</p>
+          <div><h3>Compare BABE with the release proof</h3><p>Check compatibility, setup, size and challenge timing against the same payout statement and refund window.</p></div>
+        </li>
+        <li>
+          <p class="status">Research</p>
+          <div><h3>Use independently verifiable Zenon finality</h3><p>Define the required producer-set, fork-choice and finality evidence. Extend the fixture to multiple vaults with asset-aware authorization.</p></div>
+        </li>
+      </ol>
     </section>
 
-    <section class="section shell sources" id="sources" aria-labelledby="sources-heading">
-      <div class="section-label"><span class="rule"></span> References</div>
-      <div class="section-body">
-        <h2 id="sources-heading">Primary sources</h2>
-        <ul>
-          <li><a href="https://eprint.iacr.org/2026/2971">Praxis: Practical Witness Encryption for NP <span aria-hidden="true">↗</span></a><p>Original proposal and concrete-cost estimates.</p></li>
-          <li><a href="https://forum.zenon.org/t/project-zeno/2384">Project Zeno development update <span aria-hidden="true">↗</span></a><p>Experimental state-root and settlement work, with phase boundaries.</p></li>
-          <li><a href="https://github.com/Zeno-L2/zeno-docs/blob/d74ba1fc4b01583af0daf33a2dedfc84ea2b9419/research/bridges.md">Zeno-L2 bridge research <span aria-hidden="true">↗</span></a><p>Outbox authorization and foreign-chain release requirements.</p></li>
-          <li><a href="https://docs.babylonlabs.io/papers/BABE_Research_Paper_Jan_2026.pdf">BABE: Verifying Proofs on Bitcoin Made 1000x Cheaper <span aria-hidden="true">↗</span></a><p>A specialized proof-verification design with a different setup and challenge model.</p></li>
-          <li><a href="https://bips.dev/143/">BIP 143: Transaction Signature Verification for Version 0 Witness Program <span aria-hidden="true">↗</span></a><p>Signature digest and output commitment for the regtest vault’s witness version.</p></li>
-        </ul>
-      </div>
+    <section class="section wrap sources" id="sources" aria-labelledby="sources-heading">
+      <p class="label section-label">References</p>
+      <h2 id="sources-heading">Primary sources</h2>
+      <ul>
+        <li><a href="https://eprint.iacr.org/2026/2971">Praxis: Practical Witness Encryption for NP</a><p>Original construction and cost estimates.</p></li>
+        <li><a href="https://forum.zenon.org/t/project-zeno/2384">Project Zeno development update</a><p>State-root and Settlement work, including phase boundaries.</p></li>
+        <li><a href="https://github.com/Zeno-L2/zeno-docs/blob/d74ba1fc4b01583af0daf33a2dedfc84ea2b9419/research/bridges.md">Zeno-L2 bridge research</a><p>Outbox authorization and foreign-chain release requirements.</p></li>
+        <li><a href="https://eprint.iacr.org/2026/065">BABE research paper</a><p>Bitcoin proof verification and its setup and challenge model.</p></li>
+        <li><a href="https://bips.dev/341/">BIP 341</a> · <a href="https://bips.dev/327/">BIP 327</a> · <a href="https://bips.dev/112/">BIP 112</a><p>Taproot, MuSig2 and relative timelocks.</p></li>
+      </ul>
     </section>
   </main>
-  <footer class="footer">
-    <div class="shell footer-inner">
-      <span>Zenon Bitcoin Vault · Research</span>
-      <a href="https://github.com/edgepillar">edgepillar on GitHub <span aria-hidden="true">↗</span></a>
-    </div>
+
+  <footer class="site-footer wrap">
+    <a class="home" href="https://edgepillar.com/"><span class="prompt" aria-hidden="true">&gt;_</span> edgepillar</a>
+    <a href="https://github.com/edgepillar/zenon-btc-vault-research">Site source</a>
+    <a href="#top">Back to top</a>
   </footer>
 </body>
 </html>
