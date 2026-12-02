@@ -73,6 +73,12 @@
           <a href="https://hackmd.io/@goatresearch/HkKp2g1Zfl">GOAT measurements §3.6</a>
         </article>
       </div>
+      <h3>Babylon recovery kit</h3>
+      <p>Babylon’s draft format estimates about 707 MB for an uncompressed recovery archive with eight challengers. The archive holds the downloaded session files and a claim manifest. The app checks each session’s SHA-256 digest before writing it. Establishing that the sessions decrypt and measuring peak storage during proof generation require separate checks.</p>
+      <div class="link-list">
+        <a href="https://github.com/babylonlabs-io/babylon-toolkit/blob/64cd6f4807a3c4ab87d1cd4184ed35a08487c7c9/docs/specs/recovery-kit-format.md#layout">Recovery kit layout</a>
+        <a href="https://github.com/babylonlabs-io/babylon-toolkit/blob/64cd6f4807a3c4ab87d1cd4184ed35a08487c7c9/SECURITY.md#L575-L596">Download verification scope</a>
+      </div>
       <p>Babylon’s published vault profile allows 432 Bitcoin blocks for challenges and 108 blocks for a disputed claimer response. The current Vault regtest refunds at funding height plus six and requires confirmation before that height. The documented BABE-based payout graph would require a new refund and challenge policy.</p>
       <div class="link-list">
         <a href="https://docs.babylonlabs.io/trustless-bitcoin-vault/testnet-info/protocol-parameters/#redemption-timelocks">Babylon timelocks</a>
