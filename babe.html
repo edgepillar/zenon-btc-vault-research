@@ -27,7 +27,7 @@
 
   <main id="main" class="wrap">
     <header class="section" aria-labelledby="title">
-      <p class="label scope">Source review and hosted measurement · <time datetime="2026-12-03T21:26:00Z">3 Dec 2026, 21:26 UTC</time></p>
+      <p class="label scope">Source review and hosted measurement · <time datetime="2026-12-03T22:49:00Z">3 Dec 2026, 22:49 UTC</time></p>
       <h1 id="title">BABE <span>and Proof B</span></h1>
       <p class="section-intro">The archived SP1 proof for the two-vault Phase 2 release verified with three public inputs in Arkworks and g16. BABE setup, secret opening, and the Bitcoin dispute graph remain open for this proof.</p>
     </header>
@@ -104,9 +104,11 @@
           <p class="status">Analytical estimate</p>
           <h3 id="setup-budget-heading">Storage at a 100-bit setup target</h3>
           <p>Babylon’s published 307-candidate, six-finalized testnet setup gives roughly 40 bits under the paper’s two-party cut-and-choose bound.</p>
-          <p>For a combined 100-bit target across eight selections, the model applies the union bound <code>8 / C(N, M)</code>. At 22.16 MiB per instance, the smallest sequential peak leaves 2.318 GiB of a 10 GiB budget for shared and temporary files. Those files still need measurement.</p>
+          <p>For a combined 100-bit target across eight selection attempts, the model applies the union bound <code>8 / C(N, M)</code>. At 22.16 MiB per instance, the smallest sequential peak with all eight sessions active leaves 2.318 GiB of a 10 GiB budget for shared and temporary files.</p>
+          <p>A 5 GiB budget can be modeled by keeping at most three sessions active. The peak holds 122 candidates in the current setup and two finalized sets of 36 instances. That is 4.198 GiB, leaving 0.802 GiB for shared and temporary files. A fourth active session leaves about 0.023 GiB even with reoptimized counts. Earlier sessions must close before their instances can leave active storage. A real run still needs to measure disk usage and the dispute payload.</p>
           <div class="link-list">
             <a href="https://github.com/edgepillar/zenon-btc-vault/blob/fe1c5cc8deee8051feaadd483af05f8cb9a02461/docs/babe-release-comparison.md#cut-and-choose-storage-at-the-100-bit-target">Model, assumptions and calculator</a>
+            <a href="https://opencryptology.org/2026/065/versions/20261114T034453Z.pdf#page=47">Revised BABE evaluation</a>
             <a href="https://docs.babylonlabs.io/trustless-bitcoin-vault/testnet-info/protocol-parameters/#off-chain-coordination-parameters">Published testnet parameters</a>
           </div>
         </div>
