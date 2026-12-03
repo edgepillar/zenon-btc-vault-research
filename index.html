@@ -224,11 +224,15 @@
         </li>
         <li>
           <p class="status">Research</p>
-          <div><h3>Qualify a BABE release backend</h3><p>Arkworks and g16 verified the archived paired release proof with three public inputs. Vault-specific BABE setup, opening and dispute tests remain open.</p><p><a href="./babe.html#projected-proof">Review the proof and measurements</a></p></div>
+          <div><h3>Qualify a BABE release backend</h3><p>Arkworks and g16 verified the archived three-input release proof. A separate replay also checked the public BABE pairing equation. Vault-specific setup, opening and dispute tests remain open.</p><p><a href="./babe.html#public-pairing">Review the pairing evidence</a></p></div>
         </li>
         <li>
           <p class="status">Research</p>
-          <div><h3>Verify the Zenon release checkpoint independently</h3><p>Authenticate the complete Pillar election inputs and replay producer eligibility and fork choice for the checkpoint that authorizes release. The two-vault result uses the isolated devnet's recorded checkpoint and signer set.</p><p><a href="./finality.html#election">Election and fork verification requirements</a></p></div>
+          <div><h3>Verify the Zenon release checkpoint independently</h3><p>The Phase A fixtures checked a proposed Bitcoin anchor and measured a weighted committee in BN254. A release profile still needs the consensus-authenticated committee and canonical MomentumQC vectors.</p><p><a href="./finality.html#phase-a">Phase A measurements and requirements</a></p></div>
+        </li>
+        <li>
+          <p class="status">Pilot research</p>
+          <div><h3>Qualify bilateral BTC and ZNN recovery</h3><p>The isolated Zenon node recovered a confirmed unlock after process exit. Bitcoin regtest exercised payout reconfirmation and a winning CSV refund. Shared-witness recovery depends on an audited adaptor and nonce backend.</p><p><a href="./finality.html#lane-a-recovery">Read the recovery evidence</a></p></div>
         </li>
       </ol>
     </section>

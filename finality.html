@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0a0e0b">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="Evidence requirements for independent Zenon producer selection, canonical checkpoints and asset-aware Bitcoin vault releases.">
+  <meta name="description" content="Zenon checkpoint requirements, Phase A verifier measurements, and isolated Bitcoin vault and PTLC recovery evidence.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <title>Zenon finality and vault authorization / edgepillar research</title>
   <link rel="canonical" href="https://edgepillar.com/zenon-btc-vault-research/finality.html">
@@ -19,9 +19,9 @@
     <a class="home" href="./"><span class="prompt" aria-hidden="true">&gt;_</span> Vault Research</a>
     <nav aria-label="Study sections">
       <a href="#checkpoint">Checkpoint</a>
-      <a href="#election">Pillar election</a>
-      <a href="#authorization">Vault authorization</a>
+      <a href="#phase-a">Phase A</a>
       <a href="#phase-2-release">Phase 2 release</a>
+      <a href="#lane-a-recovery">Lane A recovery</a>
     </nav>
     <a class="header-source" href="https://github.com/edgepillar/zenon-btc-vault/blob/0de7c5c44b51db11ba46211ef047d601fe7fc97c/.github/workflows/zeno-payable-proof-b-live.yml">Release workflow</a>
   </header>
@@ -59,6 +59,29 @@
         <a href="https://github.com/digitalSloth/go-zenon/blob/2835c436b197fece5c76adf4ba8dc1decca2e3ea/chain/momentum/embedded.go#L13-L109">Pillar and delegation reads</a>
         <a href="https://github.com/digitalSloth/go-zenon/blob/2835c436b197fece5c76adf4ba8dc1decca2e3ea/common/trie/momentum_fold.go#L16-L64">StateRoot key mapping</a>
         <a href="https://github.com/edgepillar/zenon-spv/blob/9274ffbbfb5e360e7ec9676a35192dd482e6c15f/docs/closed-devnet-parent-oracle.md">Existing SPV comparison oracle</a>
+      </div>
+    </section>
+
+    <section class="section" id="phase-a" aria-labelledby="phase-a-heading">
+      <h2 id="phase-a-heading">Phase A checkpoint research</h2>
+      <p>The Vault’s CheckpointVerifier draft separates checkpoint authentication and Settlement eligibility from the release circuit. The Phase A measurements use inputs for two parts of a future verifier.</p>
+      <div class="detail-grid section-intro">
+        <article>
+          <h3>Bitcoin checkpoint commitment</h3>
+          <p>Python and Rust independently derived the proposed 48-byte payload and matched the exact transaction mined in Bitcoin Core 32.1 regtest. The Rust verifier checked both supplied branches from genesis, accepted the proof on the branch with more accumulated work, and rejected the old branch’s proof.</p>
+          <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47171170516/job/144484620492">Independent anchor verification</a>
+        </article>
+        <article>
+          <h3>Weighted committee in BN254</h3>
+          <p>The fixture checked eight ordered BLS keys and 256-bit stake weights against a verifier-selected SHA3-256 commitment. It rejected a valid signature at exactly two-thirds weight and refused changes to the epoch, a weight or key order under the original commitment.</p>
+          <p>The circuit used 3,331,160 constraints. The first accepted witness solved in 1.63 seconds, with 3.28 GiB peak process memory across compilation and tests.</p>
+          <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47173196147/job/144491890701">Committed committee measurement</a>
+        </article>
+      </div>
+      <p>A Phase A release still needs canonical MomentumQC signing bytes, a consensus-authenticated committee and its epoch transitions, and the selected Bitcoin anchor and Settlement rules.</p>
+      <div class="link-list">
+        <a href="https://github.com/edgepillar/zenon-btc-vault/blob/ff05edc15b868469828dcfb5f2fe7815a5395cf5/docs/checkpoint-verifier.md">Checkpoint profiles and measurements</a>
+        <a href="https://github.com/0x3639/zenon-consensus-upgrade/blob/e59730ae0a59ae3c62cc815de264ca5cb67e3ddd/website/docs/specification/virtual-momentum-projection.md#L102-L140">Momentum v3 and ParentQC specification</a>
       </div>
     </section>
 
@@ -141,6 +164,23 @@
         <a href="https://github.com/Zeno-L2/zeno-contract-sdk-rs/blob/bc1548d75473797f24bb3eb79f5594969c596e39/examples/vault/src/lib.rs">SDK reference vault</a>
         <a href="https://github.com/Zeno-L2/zeno-docs/blob/d74ba1fc4b01583af0daf33a2dedfc84ea2b9419/research/bridges.md#L73-L76">Outbox release design</a>
       </div>
+    </section>
+    <section class="section" id="lane-a-recovery" aria-labelledby="lane-a-heading">
+      <h2 id="lane-a-heading">Lane A recovery</h2>
+      <p class="section-intro">The bilateral BTC and ZNN pilot exercises recovery on each chain with synthetic funds. Its shared adaptor witness remains an integration gate.</p>
+      <div class="detail-grid">
+        <article>
+          <h3>Zenon process exit</h3>
+          <p>The isolated node process exited after confirming a PTLC unlock at Momentum 10. A separate process reopened the ledger and confirmed the original payout’s receive at Momentum 11 and the second lock’s refund at Momentum 22.</p>
+          <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47174676055/job/144497152222">Confirmed-state recovery run</a>
+        </article>
+        <article>
+          <h3>Bitcoin payout reorganization</h3>
+          <p>After a payout lost confirmation, a fresh P2A fee sponsor brought the exact signed transaction back to two confirmations. A second reorg exercised the competing outcome. The depositor refund confirmed at the first eligible CSV height.</p>
+          <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47175585984/job/144500403046">Payout and refund reconciliation</a>
+        </article>
+      </div>
+      <p>The next gate requires audit coverage of the exact adaptor and MuSig2 nonce code, followed by a run that shares the witness across both chains.</p>
     </section>
   </main>
 
