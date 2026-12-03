@@ -45,9 +45,10 @@
           <p class="status status-verified">Verified in hosted CI</p>
           <h3 id="projected-proof-heading">Three-input Vault proof</h3>
           <p>The runner verified the same 356-byte SP1 proof from the paired release. The registered Vault profile requires the SP1 exit code and nonce to be zero. The specialized key retains the program key, journal hash and recursion root. Arkworks rejected a changed journal.</p>
-          <p>The runner reloaded the serialized proof, key and inputs and verified them before g16 evaluation. The 1,788-byte ZIP includes the SHA-256 manifest and is available through <time datetime="2027-03-03">3 Mar 2027</time>.</p>
+          <p>The runner reloaded the serialized proof, key and inputs and verified them before g16 evaluation. A later Arkworks run reconstructed the public inputs from the registered release and verified the original archived proof. The 1,788-byte ZIP includes the SHA-256 manifest and is available through <time datetime="2027-03-03">3 Mar 2027</time>.</p>
           <div class="link-list">
             <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47139186220/job/144369668964">Measurement run</a>
+            <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47150890377/job/144411718957">Independent archive replay</a>
             <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47139186220/artifacts/15743151262">Verified setup inputs</a>
             <a href="https://github.com/edgepillar/zenon-btc-vault/blob/38f2209af03cb191083630549bc6f3cf3d603ea8/docs/babe-release-comparison.md#setup-input-archive">Archive SHA-256 and provenance</a>
           </div>
