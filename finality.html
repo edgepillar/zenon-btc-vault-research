@@ -180,6 +180,10 @@
           <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47175585984/job/144500403046">Payout and refund reconciliation</a>
         </article>
       </div>
+      <p>In a separate Bitcoin Core 32.1 regtest, both signing wallets restarted after exchanging public nonces. They refused to sign the stale PSBT even after a fresh nonce exchange. The new session signed the same unsigned transaction, and Bitcoin confirmed the registered payout with its sponsor.</p>
+      <div class="link-list">
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47179596531/job/144514820529">MuSig2 wallet restart test</a>
+      </div>
       <p>The next gate requires audit coverage of the exact adaptor and MuSig2 nonce code, followed by a run that shares the witness across both chains.</p>
     </section>
   </main>

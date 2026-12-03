@@ -137,12 +137,16 @@
           <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46940295960/job/143851969290">Settlement acceptance</a>
         </div>
       </details>
-      <details class="earlier-evidence">
+      <details class="earlier-evidence" id="single-vault-proof-b">
         <summary>Single-vault Proof B release</summary>
         <p>Settlement accepted Batch 4 at Momentum 142. The runner verified the registered Proof B and confirmed the original 1,000,000-satoshi Taproot payout in regtest block 107.</p>
+        <p>The combined checkpoint and Taproot code verified the retained Proof B with its original registered key. The archived and current readers reconstructed identical Settlement input bytes.</p>
+        <p>A separate Bitcoin Core test advanced one block after package validation. The receipt recorded the updated tip, and the exact registered payout confirmed in the following block.</p>
         <div class="link-list">
           <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46820756817#summary-143257103401">Single-vault receipt</a>
-          <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46820055303">Retained proof replay</a>
+          <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47180947401/job/144519732846">Combined-source Proof B replay</a>
+          <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47183711150/job/144529718800">Taproot receipt test</a>
+          <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47181613501">Fresh devnet and regtest run</a>
           <a href="https://github.com/edgepillar/zenon-btc-vault/pull/18">Draft PR #18</a>
         </div>
       </details>
@@ -232,7 +236,7 @@
         </li>
         <li>
           <p class="status">Pilot research</p>
-          <div><h3>Qualify bilateral BTC and ZNN recovery</h3><p>The isolated Zenon node recovered a confirmed unlock after process exit. Bitcoin regtest exercised payout reconfirmation and a winning CSV refund. Shared-witness recovery depends on an audited adaptor and nonce backend.</p><p><a href="./finality.html#lane-a-recovery">Read the recovery evidence</a></p></div>
+          <div><h3>Qualify bilateral BTC and ZNN recovery</h3><p>The isolated Zenon node recovered a confirmed unlock after process exit. Bitcoin regtest exercised payout reconfirmation, a winning CSV refund, and a fresh MuSig2 session after restart. Shared-witness recovery depends on an audited adaptor and nonce backend.</p><p><a href="./finality.html#lane-a-recovery">Read the recovery evidence</a></p></div>
         </li>
       </ol>
     </section>
