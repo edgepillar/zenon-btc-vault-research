@@ -92,6 +92,23 @@
           <a href="https://hackmd.io/@goatresearch/HkKp2g1Zfl">GOAT measurements §3.6</a>
         </article>
       </div>
+      <article class="release-record section-intro" id="setup-budget" aria-labelledby="setup-budget-heading">
+        <div class="record-summary">
+          <p class="status">Analytical estimate</p>
+          <h3 id="setup-budget-heading">Storage at a 100-bit setup target</h3>
+          <p>Babylon’s published 307-candidate, six-finalized testnet setup gives roughly 40 bits under the paper’s two-party cut-and-choose bound.</p>
+          <p>For eight sequential sessions at the paper’s 22.16 MiB per instance, the smallest modeled peak keeps one full candidate batch alongside seven finalized sets. Shared files and temporary storage still need measurement.</p>
+          <div class="link-list">
+            <a href="https://github.com/edgepillar/zenon-btc-vault/blob/1567ce000e27123e707b0df4f294c870023c49a2/docs/babe-release-comparison.md#cut-and-choose-storage-at-the-100-bit-target">Model, assumptions and calculator</a>
+            <a href="https://docs.babylonlabs.io/trustless-bitcoin-vault/testnet-info/protocol-parameters/#off-chain-coordination-parameters">Published testnet parameters</a>
+          </div>
+        </div>
+        <dl class="record-data">
+          <div><dt>Per session</dt><dd>156 candidates · 27 finalized</dd></div>
+          <div><dt>Finalized sets</dt><dd>4.674 GiB</dd></div>
+          <div><dt>Modeled sequential peak</dt><dd>7.466 GiB</dd></div>
+        </dl>
+      </article>
       <h3>Babylon recovery kit</h3>
       <p>Babylon’s draft format estimates about 707 MB for an uncompressed recovery archive with eight challengers. The archive holds the downloaded session files and a claim manifest. The app checks each session’s SHA-256 digest before writing it. Establishing that the sessions decrypt and measuring peak storage during proof generation require separate checks.</p>
       <div class="link-list">
