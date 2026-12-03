@@ -28,7 +28,7 @@
 
   <main id="main" class="wrap">
     <header class="section" aria-labelledby="title">
-      <p class="label scope">Devnet and regtest evidence · <time datetime="2026-12-03">3 Dec 2026</time></p>
+      <p class="label scope">Devnet and regtest evidence · <time datetime="2026-12-03T21:26:00Z">3 Dec 2026, 21:26 UTC</time></p>
       <h1 id="title">Zenon <span>finality and authorization</span></h1>
       <p class="section-intro">The Vault’s devnet runner checks signed Momentum headers and Settlement state. An independent release verifier also needs evidence that the signers were elected on the selected chain and that the release anchor satisfies that network’s fork policy.</p>
     </header>
@@ -64,7 +64,7 @@
 
     <section class="section" id="phase-a" aria-labelledby="phase-a-heading">
       <h2 id="phase-a-heading">Phase A checkpoint research</h2>
-      <p>The Vault’s CheckpointVerifier draft separates checkpoint authentication and Settlement eligibility from the release circuit. The Phase A measurements use inputs for two parts of a future verifier.</p>
+      <p>The Vault’s CheckpointVerifier draft separates checkpoint authentication and Settlement eligibility from the release circuit. The Phase A measurements cover a proposed Bitcoin anchor, weighted committees and the link between consecutive v3 headers.</p>
       <div class="detail-grid section-intro">
         <article>
           <h3>Bitcoin checkpoint commitment</h3>
@@ -77,6 +77,11 @@
           <p>The circuit used 3,331,160 constraints. The first accepted witness solved in 1.63 seconds, with 3.28 GiB peak process memory across compilation and tests.</p>
           <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47173196147/job/144491890701">Committed committee measurement</a>
         </article>
+      </div>
+      <h3>Which state root the ParentQC certifies</h3>
+      <p>A synthetic QC fixture bound consecutive v3 headers to the expected network, height and previous hash. It refused the successor’s state root in place of the certified parent’s root. The link added 189,180 constraints for a total of 3,520,340 in the same Linux measurement.</p>
+      <div class="link-list">
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47202293897/job/144596932912">ParentQC link measurement</a>
       </div>
       <p>A Phase A release still needs canonical MomentumQC signing bytes, a consensus-authenticated committee and its epoch transitions, and the selected Bitcoin anchor and Settlement rules.</p>
       <div class="link-list">
@@ -160,6 +165,22 @@
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47187335227/job/144542858517">Proof B cutoff and funding reorganization replay</a>
       </div>
       <p>The result uses synthetic regtest funds and the isolated devnet's recorded checkpoint and signer set. Independent Pillar election and fork-choice verification, dependency audit coverage, and custody reconciliation remain open.</p>
+      <h3 id="registered-single-vault">Registered single-vault release</h3>
+      <p>An earlier chain-69 run registered its Proof B key before Settlement and confirmed the original 1,000,000-satoshi Taproot payout in regtest block 107. An independent replay checked all seven archive digests. The separately uploaded checkpoint matched the record in the receipt archive byte for byte and matched the checkpoint digest bound to Proof B.</p>
+      <p>Two Linux runners using Go 1.26.8 produced matching verifier digests for each CGo setting with a fixed module cache path. Both pure Go builds verified the retained Proof B.</p>
+      <div class="link-list">
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46820756817/job/143257103401">Original single-vault payout</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47200596590/job/144590822483">Seven-archive release replay</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47196283339/job/144575187683">Verifier build on the first runner</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47196283339/job/144576744381">Verifier build on the second runner</a>
+      </div>
+      <h3 id="three-call-devnet">Three-call devnet run</h3>
+      <p>A separate run qualified a pending Batch 4 proposal at Momentum 105 and registered its Proof B key. The Core verifier accepted the proposal journal and rejected an altered journal. At the review time the run was compressing the Core proof, with Groth16, Settlement acceptance and Bitcoin confirmation ahead.</p>
+      <div class="link-list">
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47198014895/job/144581458714">Proposal and key registration replay</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47181613501/job/144528480270">Core proof verification</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47181613501">End-to-end run status</a>
+      </div>
       <p>For Phase 2, the node must derive the batch from the next consecutive Settlement ordinals and bind the admitted deposit asset and amount for each payable call. The guest must replay the same inputs against the authenticated pre-state, including both successful authorizations and the refusals. The release instance must bind the resulting authorization to the source chain, Settlement domain, contract, Bitcoin network, funding outpoint and exact transaction. A later custody policy must account for the source deposit when the Bitcoin release confirms or its refund wins.</p>
       <div class="link-list">
         <a href="https://github.com/edgepillar/zenon-btc-vault/blob/6136c3e25c1f89faf7a38c0c91e09dc50dce0278/research/zeno-contract-authorization/contract/src/lib.rs">Current one-shot contract</a>
@@ -183,6 +204,11 @@
           <p>After a payout lost confirmation, a fresh P2A fee sponsor brought the exact signed transaction back to two confirmations. A second reorg exercised the competing outcome. The depositor refund confirmed at the first eligible CSV height.</p>
           <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47175585984/job/144500403046">Payout and refund reconciliation</a>
         </article>
+      </div>
+      <p>A same-height Zenon branch replacement restored both PTLC locks and removed the earlier unlock and receive confirmations. Replaying the approved unlock on the replacement branch credited the recipient once. The disclosure check compared recorded Zenon observations before and after a Bitcoin funding read. It refused a replaced tip, a change during the read, and a reclaimed lock.</p>
+      <div class="link-list">
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47203372387/job/144600790968">Zenon branch replacement</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47204525331/job/144604926241">PTLC observation checks</a>
       </div>
       <p>In a separate Bitcoin Core 32.1 regtest, both signing wallets restarted after exchanging public nonces. They refused to sign the stale PSBT even after a fresh nonce exchange. The new session signed the same unsigned transaction, and Bitcoin confirmed the registered payout with its sponsor.</p>
       <div class="link-list">

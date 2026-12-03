@@ -90,7 +90,7 @@
         <div>
           <h2 id="evidence-heading">What the lab has shown</h2>
         </div>
-        <p class="reviewed">Reviewed <time datetime="2026-12-03">3 Dec 2026</time></p>
+        <p class="reviewed">Reviewed <time datetime="2026-12-03T21:26:00Z">3 Dec 2026, 21:26 UTC</time></p>
       </header>
       <article class="release-record">
         <div class="record-summary">
@@ -140,11 +140,11 @@
       <details class="earlier-evidence" id="single-vault-proof-b">
         <summary>Single-vault Proof B release</summary>
         <p>Settlement accepted Batch 4 at Momentum 142. The runner verified the registered Proof B and confirmed the original 1,000,000-satoshi Taproot payout in regtest block 107.</p>
-        <p>The combined checkpoint and Taproot code verified the retained Proof B with its original registered key. The archived and current readers reconstructed identical Settlement input bytes.</p>
+        <p>The independent replay verified the retained Proof B with its original registered key, checked all seven archive digests, and matched the standalone checkpoint to the checkpoint in the payout receipt archive.</p>
         <p>A separate Bitcoin Core test advanced one block after package validation. The receipt recorded the updated tip, and the exact registered payout confirmed in the following block.</p>
         <div class="link-list">
           <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46820756817#summary-143257103401">Single-vault receipt</a>
-          <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47180947401/job/144519732846">Combined-source Proof B replay</a>
+          <a href="./finality.html#registered-single-vault">Registered release and independent replay</a>
           <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47183711150/job/144529718800">Taproot receipt test</a>
           <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47181613501">Fresh devnet and regtest run</a>
           <a href="https://github.com/edgepillar/zenon-btc-vault/pull/18">Draft PR #18</a>
@@ -228,15 +228,15 @@
         </li>
         <li>
           <p class="status">Research</p>
-          <div><h3>Qualify a BABE release backend</h3><p>Arkworks and g16 verified the archived three-input release proof. A separate replay also checked the public BABE pairing equation. Vault-specific setup, opening and dispute tests remain open.</p><p><a href="./babe.html#public-pairing">Review the pairing evidence</a></p></div>
+          <div><h3>Qualify a BABE release backend</h3><p>Arkworks and g16 verified the archived three-input release proof. A separate rebuild reproduced all 584 bytes of the projected profile. Vault-specific setup, opening and dispute tests remain open.</p><p><a href="./babe.html#public-pairing">Review the pairing evidence</a></p></div>
         </li>
         <li>
           <p class="status">Research</p>
-          <div><h3>Verify the Zenon release checkpoint independently</h3><p>The Phase A fixtures checked a proposed Bitcoin anchor and measured a weighted committee in BN254. A release profile still needs the consensus-authenticated committee and canonical MomentumQC vectors.</p><p><a href="./finality.html#phase-a">Phase A measurements and requirements</a></p></div>
+          <div><h3>Verify the Zenon release checkpoint independently</h3><p>Phase A fixtures checked a proposed Bitcoin anchor and measured a weighted committee and the ParentQC header link in BN254. A release profile still needs the consensus-authenticated committee and canonical MomentumQC vectors.</p><p><a href="./finality.html#phase-a">Phase A measurements and requirements</a></p></div>
         </li>
         <li>
           <p class="status">Pilot research</p>
-          <div><h3>Qualify bilateral BTC and ZNN recovery</h3><p>The isolated Zenon node recovered a confirmed unlock after process exit. Bitcoin regtest exercised payout reconfirmation, a winning CSV refund, and a fresh MuSig2 session after restart. Shared-witness recovery depends on an audited adaptor and nonce backend.</p><p><a href="./finality.html#lane-a-recovery">Read the recovery evidence</a></p></div>
+          <div><h3>Qualify bilateral BTC and ZNN recovery</h3><p>The isolated Zenon node recovered after process exit and after a same-height branch replacement. The timing gate rejected stale and reclaimed lock observations. Shared-witness recovery depends on audited adaptor and nonce handling.</p><p><a href="./finality.html#lane-a-recovery">Read the recovery evidence</a></p></div>
         </li>
       </ol>
     </section>

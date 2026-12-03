@@ -27,7 +27,7 @@
 
   <main id="main" class="wrap">
     <header class="section" aria-labelledby="title">
-      <p class="label scope">Source review and hosted measurement · <time datetime="2026-12-03">3 Dec 2026</time></p>
+      <p class="label scope">Source review and hosted measurement · <time datetime="2026-12-03T21:26:00Z">3 Dec 2026, 21:26 UTC</time></p>
       <h1 id="title">BABE <span>and Proof B</span></h1>
       <p class="section-intro">The archived SP1 proof for the two-vault Phase 2 release verified with three public inputs in Arkworks and g16. BABE setup, secret opening, and the Bitcoin dispute graph remain open for this proof.</p>
     </header>
@@ -45,10 +45,10 @@
           <p class="status status-verified">Verified in hosted CI</p>
           <h3 id="projected-proof-heading">Three-input Vault proof</h3>
           <p>The runner verified the same 356-byte SP1 proof from the paired release. The registered Vault profile requires the SP1 exit code and nonce to be zero. The specialized key retains the program key, journal hash and recursion root. Arkworks rejected a changed journal.</p>
-          <p>The runner reloaded the serialized proof, key and inputs and verified them before g16 evaluation. A later Arkworks run reconstructed the public inputs from the registered release and verified the original archived proof. The 1,788-byte ZIP includes the SHA-256 manifest and is available through <time datetime="2027-03-03">3 Mar 2027</time>.</p>
+          <p>A separate rebuild started from the original verified SP1 proof and reproduced all 584 bytes of the archived projected key, proof and public inputs. The 1,788-byte ZIP includes the SHA-256 manifest and is available through <time datetime="2027-03-03">3 Mar 2027</time>.</p>
           <div class="link-list">
             <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47139186220/job/144369668964">Measurement run</a>
-            <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47150890377/job/144411718957">Independent archive replay</a>
+            <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47205436236/job/144608177580">Byte-for-byte profile reproduction</a>
             <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47139186220/artifacts/15743151262">Verified setup inputs</a>
             <a href="https://github.com/edgepillar/zenon-btc-vault/blob/38f2209af03cb191083630549bc6f3cf3d603ea8/docs/babe-release-comparison.md#setup-input-archive">Archive SHA-256 and provenance</a>
           </div>
@@ -104,16 +104,16 @@
           <p class="status">Analytical estimate</p>
           <h3 id="setup-budget-heading">Storage at a 100-bit setup target</h3>
           <p>Babylon’s published 307-candidate, six-finalized testnet setup gives roughly 40 bits under the paper’s two-party cut-and-choose bound.</p>
-          <p>For eight sequential sessions at the paper’s 22.16 MiB per instance, the smallest modeled peak keeps one full candidate batch alongside seven finalized sets. Shared files and temporary storage still need measurement.</p>
+          <p>For a combined 100-bit target across eight selections, the model applies the union bound <code>8 / C(N, M)</code>. At 22.16 MiB per instance, the smallest sequential peak leaves 2.318 GiB of a 10 GiB budget for shared and temporary files. Those files still need measurement.</p>
           <div class="link-list">
-            <a href="https://github.com/edgepillar/zenon-btc-vault/blob/1567ce000e27123e707b0df4f294c870023c49a2/docs/babe-release-comparison.md#cut-and-choose-storage-at-the-100-bit-target">Model, assumptions and calculator</a>
+            <a href="https://github.com/edgepillar/zenon-btc-vault/blob/fe1c5cc8deee8051feaadd483af05f8cb9a02461/docs/babe-release-comparison.md#cut-and-choose-storage-at-the-100-bit-target">Model, assumptions and calculator</a>
             <a href="https://docs.babylonlabs.io/trustless-bitcoin-vault/testnet-info/protocol-parameters/#off-chain-coordination-parameters">Published testnet parameters</a>
           </div>
         </div>
         <dl class="record-data">
-          <div><dt>Per session</dt><dd>156 candidates · 27 finalized</dd></div>
-          <div><dt>Finalized sets</dt><dd>4.674 GiB</dd></div>
-          <div><dt>Modeled sequential peak</dt><dd>7.466 GiB</dd></div>
+          <div><dt>Per selection</dt><dd>159 candidates · 28 finalized</dd></div>
+          <div><dt>Finalized sets</dt><dd>4.848 GiB</dd></div>
+          <div><dt>Modeled sequential peak</dt><dd>7.682 GiB</dd></div>
         </dl>
       </article>
       <h3>Babylon recovery kit</h3>
