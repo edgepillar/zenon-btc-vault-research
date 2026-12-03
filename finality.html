@@ -155,6 +155,10 @@
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47032125371/job/144064237490">Ciphertext and regtest run</a>
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47032125371/artifacts/15696417234">Receipt archive</a>
       </div>
+      <p>A separate replay verified the original Proof A and Proof B and restored the Bitcoin funding chain. The release guard refused both payouts at tip 112, just before the first eligible refund block at height 113. It also refused both payouts after the same funding transactions reconfirmed in a different block at height 107. Both vault outputs remained unspent.</p>
+      <div class="link-list">
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47187335227/job/144542858517">Proof B cutoff and funding reorganization replay</a>
+      </div>
       <p>The result uses synthetic regtest funds and the isolated devnet's recorded checkpoint and signer set. Independent Pillar election and fork-choice verification, dependency audit coverage, and custody reconciliation remain open.</p>
       <p>For Phase 2, the node must derive the batch from the next consecutive Settlement ordinals and bind the admitted deposit asset and amount for each payable call. The guest must replay the same inputs against the authenticated pre-state, including both successful authorizations and the refusals. The release instance must bind the resulting authorization to the source chain, Settlement domain, contract, Bitcoin network, funding outpoint and exact transaction. A later custody policy must account for the source deposit when the Bitcoin release confirms or its refund wins.</p>
       <div class="link-list">
