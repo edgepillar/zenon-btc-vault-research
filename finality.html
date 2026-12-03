@@ -21,13 +21,14 @@
       <a href="#checkpoint">Checkpoint</a>
       <a href="#election">Pillar election</a>
       <a href="#authorization">Vault authorization</a>
+      <a href="#phase-2-release">Phase 2 release</a>
     </nav>
-    <a class="header-source" href="https://github.com/edgepillar/zenon-btc-vault/pull/18">Proof B source</a>
+    <a class="header-source" href="https://github.com/edgepillar/zenon-btc-vault/blob/0de7c5c44b51db11ba46211ef047d601fe7fc97c/.github/workflows/zeno-payable-proof-b-live.yml">Release workflow</a>
   </header>
 
   <main id="main" class="wrap">
     <header class="section" aria-labelledby="title">
-      <p class="label scope">Devnet result and source review · <time datetime="2026-12-02">2 Dec 2026</time></p>
+      <p class="label scope">Devnet and regtest evidence · <time datetime="2026-12-03">3 Dec 2026</time></p>
       <h1 id="title">Zenon <span>finality and authorization</span></h1>
       <p class="section-intro">The Vault’s devnet runner checks signed Momentum headers and Settlement state. An independent release verifier also needs evidence that the signers were elected on the selected chain and that the release anchor satisfies that network’s fork policy.</p>
     </header>
@@ -98,13 +99,32 @@
       </div>
       <h3>Paired Bitcoin capture and Core proof</h3>
       <p>A separate Phase 2 capture records seven admitted calls at Momentum 129. Its checkpoint and original signed Bitcoin packages share one manifest. A fresh runner checked the archive digests, replayed both authorization paths against the recorded roots and restored the Bitcoin funding tip. Both package checks passed without broadcast.</p>
-      <p>Ziren verified a 394,383,311-byte Core proof against the journal from this capture and rejected a one-bit change to the journal. The paired recursive workflow selected the verified proof and rechecked the capture before compression. Settlement acceptance for this paired journal, Proof B for its authorizations and confirmation of the original signed Taproot payouts remain open.</p>
+      <p>Ziren verified a 394,383,311-byte Core proof against the journal from this capture and rejected a one-bit change to the journal. The paired recursive workflow selected the verified proof and rechecked the capture before compression.</p>
       <div class="link-list">
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46930351236/job/143636947117">Phase 2 capture</a>
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46933395653/job/143648312295">Independent preflight</a>
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46933478832/job/143648633891">Paired Core proof</a>
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46978917384/job/143814148998">Paired recursive proof workflow</a>
       </div>
+      <h3 id="phase-2-release">Two-vault Phase 2 release</h3>
+      <p>Settlement accepted the paired Batch 4 at Momentum 144 on the isolated chain-69 devnet. The offline replay verified the original Proof A, 31 Momentum signatures and six state paths at the cut at Momentum 203.</p>
+      <p>The native BN254 Proof B checked all 13 authenticated paths for the registered instance, which binds both original Bitcoin packages. The next run verified the native proof against its registered key and checked the 356-byte SP1 Groth16 wrapper for the same instance and native key digest.</p>
+      <p>The runner sealed the original 3,068-byte registration payload with adaptive-47 and checked the file size on disk. It opened those same bytes with the SP1 proof, matched the SHA-256 and length of the original payload, and confirmed both Taproot spends and both sponsor transactions on Bitcoin Core regtest before the registered refund height.</p>
+      <dl class="record-data">
+        <div><dt>Measured ciphertext</dt><dd>10,735,269,348 bytes</dd></div>
+        <div><dt>Headroom under 10 GiB</dt><dd>2,148,892 bytes</dd></div>
+        <div><dt>Opening and regtest confirmation</dt><dd>42 min 10 sec</dd></div>
+      </dl>
+      <p>Ciphertext SHA-256 <code>dd47e25a13999167<wbr>ae5a9dbe9502e6f3<wbr>6601e94c3abed6d4<wbr>cd17d19020ab9f53</code></p>
+      <p>Receipt archive SHA-256 <code>e99bf878aa6bc3c4<wbr>c9ad224edfd589ee<wbr>4985079e0202cbf1<wbr>b0a97006523b80c1</code></p>
+      <div class="link-list">
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47012441839/job/143933776915">Paired Settlement and replay</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47014554731/job/143940649394">Native Proof B</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47032125371/job/143999721762">SP1 Groth16 verification</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47032125371/job/144064237490">Ciphertext and regtest run</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47032125371/artifacts/15696417234">Receipt archive</a>
+      </div>
+      <p>The result uses synthetic regtest funds and the isolated devnet's recorded checkpoint and signer set. Independent Pillar election and fork-choice verification, dependency audit coverage, and custody reconciliation remain open.</p>
       <p>For Phase 2, the node must derive the batch from the next consecutive Settlement ordinals and bind the admitted deposit asset and amount for each payable call. The guest must replay the same inputs against the authenticated pre-state, including both successful authorizations and the refusals. The release instance must bind the resulting authorization to the source chain, Settlement domain, contract, Bitcoin network, funding outpoint and exact transaction. A later custody policy must account for the source deposit when the Bitcoin release confirms or its refund wins.</p>
       <div class="link-list">
         <a href="https://github.com/edgepillar/zenon-btc-vault/blob/6136c3e25c1f89faf7a38c0c91e09dc50dce0278/research/zeno-contract-authorization/contract/src/lib.rs">Current one-shot contract</a>

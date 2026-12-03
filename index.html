@@ -39,7 +39,7 @@
         <p class="label scope"><span class="signal" aria-hidden="true"></span> Devnet &amp; Bitcoin regtest</p>
         <h1 id="title">Zenon <span>Bitcoin Vault</span></h1>
         <p class="hero-lede">Can a verified Zenon withdrawal release Bitcoin to a predetermined recipient?</p>
-        <p class="hero-context">The prototype connects an accepted Zeno batch to the exact signed payout in Bitcoin Core regtest. All test funds and keys are synthetic.</p>
+        <p class="hero-context">The prototype connects an accepted Zeno batch to two original Taproot payouts in Bitcoin Core regtest. All test funds and keys are synthetic.</p>
         <div class="hero-links">
           <a class="button" href="#evidence">Inspect the evidence</a>
           <a class="button button-secondary" href="https://github.com/edgepillar/zenon-btc-vault">Explore the repository</a>
@@ -49,7 +49,7 @@
       <figure class="release-trace" aria-labelledby="trace-heading">
         <figcaption class="trace-header">
           <span id="trace-heading" class="label">Release trace</span>
-          <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46820756817#summary-143257103401">Run receipt</a>
+          <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47032125371/job/144064237490">Regtest run</a>
         </figcaption>
         <div class="trace-map" aria-hidden="true">
           <div class="map-stop map-settlement"><span></span></div>
@@ -63,7 +63,7 @@
               <span><span class="label trace-label">Zeno devnet</span><strong>Settlement</strong></span>
               <span class="trace-toggle" aria-hidden="true"></span>
             </summary>
-            <p>Settlement accepted batch 4 at Momentum 142 after verifying Proof A. The replay checked 31 signed Momentum headers and six Settlement state paths.</p>
+            <p>Settlement accepted Batch 4 at Momentum 144 after verifying Proof A for seven admitted calls. Offline replay checked 31 signed Momentum headers and six Settlement state paths.</p>
           </details>
           <details class="trace-stage" name="release-trace">
             <summary>
@@ -71,15 +71,15 @@
               <span><span class="label trace-label">Off-chain verification</span><strong>Proof B</strong></span>
               <span class="trace-toggle" aria-hidden="true"></span>
             </summary>
-            <p>The verifier checked Proof B against the registered instance and key. The instance binds the authorized target and signed transaction digest. The runner refused to release the payout without Proof B.</p>
+            <p>Proof B verified 13 authenticated paths for the two registered Bitcoin targets. Its 356-byte SP1 Groth16 wrapper opened the adaptive-47 ciphertext containing their original signed packages.</p>
           </details>
           <details class="trace-stage trace-bitcoin" name="release-trace">
             <summary>
               <span class="trace-node" aria-hidden="true"></span>
-              <span><span class="label trace-label">Bitcoin Core</span><strong>Taproot payout</strong></span>
+              <span><span class="label trace-label">Bitcoin Core</span><strong>Taproot payouts</strong></span>
               <span class="trace-toggle" aria-hidden="true"></span>
             </summary>
-            <p>The runner broadcast the registered transaction with a sponsored fee inside the refund window. Bitcoin Core confirmed the original bytes and payout in regtest block 107.</p>
+            <p>Bitcoin Core regtest confirmed both original Taproot spends and their two signed sponsor transactions before the registered refund height.</p>
           </details>
         </div>
       </figure>
@@ -90,23 +90,22 @@
         <div>
           <h2 id="evidence-heading">What the lab has shown</h2>
         </div>
-        <p class="reviewed">Reviewed <time datetime="2026-12-02">2 Dec 2026</time></p>
+        <p class="reviewed">Reviewed <time datetime="2026-12-03">3 Dec 2026</time></p>
       </header>
       <article class="release-record">
         <div class="record-summary">
           <p class="status status-verified">End-to-end regtest</p>
-          <h3>Proof B core</h3>
-          <p>The runner registered the Proof B instance and key before Settlement accepted batch 4. It verified the proof, submitted the original signed Taproot transaction and compared the confirmed bytes with the registered transaction.</p>
+          <h3>Two-vault Phase 2 release</h3>
+          <p>The runner opened the measured adaptive-47 ciphertext with the verified SP1 proof. The recovered payload matched the original Bitcoin registration. Both signed Taproot packages then confirmed on regtest.</p>
           <div class="link-list">
-            <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46820756817#summary-143257103401">Release receipt</a>
-            <a href="https://github.com/edgepillar/zenon-btc-vault/pull/18">Draft PR #18</a>
-            <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46820055303">Retained proof replay</a>
+            <a href="./finality.html#phase-2-release">Proof chain and measurements</a>
+            <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47032125371/artifacts/15696417234">Regtest receipt archive</a>
           </div>
         </div>
         <dl class="record-data">
-          <div><dt>Accepted at</dt><dd>Momentum 142</dd></div>
-          <div><dt>Confirmed in</dt><dd>Regtest block 107</dd></div>
-          <div><dt>Confirmed payout</dt><dd>1,000,000 sats</dd></div>
+          <div><dt>Accepted at</dt><dd>Momentum 144</dd></div>
+          <div><dt>Measured ciphertext</dt><dd>9.998 GiB</dd></div>
+          <div><dt>Confirmed payouts</dt><dd>2 on Bitcoin regtest</dd></div>
         </dl>
       </article>
       <div class="evidence-grid">
@@ -130,12 +129,21 @@
           </div>
         </article>
       </div>
-      <details class="earlier-evidence" id="phase-2-acceptance" open>
-        <summary>Seven-call Phase 2 batch accepted on devnet</summary>
-        <p>Settlement accepted Batch 4 at Momentum 138 and advanced the consumed input count from 4 to 11. A separate offline verifier accepted the same 256-byte Groth16 proof. The paired Bitcoin payout experiment remains in progress.</p>
+      <details class="earlier-evidence" id="phase-2-acceptance">
+        <summary>First seven-call Phase 2 acceptance</summary>
+        <p>Settlement accepted the first Phase 2 Batch 4 at Momentum 138 and advanced the consumed input count from 4 to 11. A separate offline verifier accepted the same 256-byte Groth16 proof.</p>
         <div class="link-list">
           <a href="./finality.html#phase-2-proof">Phase 2 result and checkpoint evidence</a>
           <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46940295960/job/143851969290">Settlement acceptance</a>
+        </div>
+      </details>
+      <details class="earlier-evidence">
+        <summary>Single-vault Proof B release</summary>
+        <p>Settlement accepted Batch 4 at Momentum 142. The runner verified the registered Proof B and confirmed the original 1,000,000-satoshi Taproot payout in regtest block 107.</p>
+        <div class="link-list">
+          <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46820756817#summary-143257103401">Single-vault receipt</a>
+          <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46820055303">Retained proof replay</a>
+          <a href="https://github.com/edgepillar/zenon-btc-vault/pull/18">Draft PR #18</a>
         </div>
       </details>
       <details class="earlier-evidence" id="multi-asset">
@@ -220,7 +228,7 @@
         </li>
         <li>
           <p class="status">Research</p>
-          <div><h3>Prove multi-vault releases under independently verified Zenon finality</h3><p>Settlement accepted the first proof-bearing seven-call Phase 2 batch on isolated devnet. The second capture binds its own proof journal to two signed Bitcoin regtest packages. Its Settlement acceptance, Proof B, Bitcoin confirmations and independent Pillar election replay remain open.</p><p><a href="./finality.html#phase-2-proof">Phase 2 proof and capture evidence</a></p></div>
+          <div><h3>Verify the Zenon release checkpoint independently</h3><p>Authenticate the complete Pillar election inputs and replay producer eligibility and fork choice for the checkpoint that authorizes release. The two-vault result uses the isolated devnet's recorded checkpoint and signer set.</p><p><a href="./finality.html#election">Election and fork verification requirements</a></p></div>
         </li>
       </ol>
     </section>
