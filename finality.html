@@ -97,6 +97,14 @@
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46940295960/job/143851969290">Settlement acceptance and signed replay</a>
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46940295960/artifacts/15662549729">Acceptance archive</a>
       </div>
+      <h3 id="payable-pr-replay">Payable-input draft qualification</h3>
+      <p>Draft PR #20 at <code>65e8fa9</code> captured a new Batch 4 on the isolated devnet. Its host replay derived the journal for seven admitted calls at Momentum 129. The 14,920-byte proposal archive and its five payload digests were verified after download. This capture ends at the pending proposal.</p>
+      <p>A separate CI job on the same revision replayed the earlier seven-call witness in Ziren. It reproduced the journal of the first Phase 2 acceptance and rejected four modified witnesses.</p>
+      <div class="link-list">
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47142876032/job/144382871241">New devnet capture</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47142876032/artifacts/15748676400">Proposal archive</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47142876045/job/144382886567">Historical journal replay</a>
+      </div>
       <h3>Paired Bitcoin capture and Core proof</h3>
       <p>A separate Phase 2 capture records seven admitted calls at Momentum 129. Its checkpoint and original signed Bitcoin packages share one manifest. A fresh runner checked the archive digests, replayed both authorization paths against the recorded roots and restored the Bitcoin funding tip. Both package checks passed without broadcast.</p>
       <p>Ziren verified a 394,383,311-byte Core proof against the journal from this capture and rejected a one-bit change to the journal. The paired recursive workflow selected the verified proof and rechecked the capture before compression.</p>
