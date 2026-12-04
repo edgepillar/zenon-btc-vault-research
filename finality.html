@@ -28,7 +28,7 @@
 
   <main id="main" class="wrap">
     <header class="section" aria-labelledby="title">
-      <p class="label scope">Devnet and regtest evidence · <time datetime="2026-12-03T23:22:00Z">3 Dec 2026, 23:22 UTC</time></p>
+      <p class="label scope">Devnet and regtest evidence · <time datetime="2026-12-04T00:10:00Z">4 Dec 2026, 00:10 UTC</time></p>
       <h1 id="title">Zenon <span>finality and authorization</span></h1>
       <p class="section-intro">The Vault’s devnet runner checks signed Momentum headers and Settlement state. An independent release verifier also needs evidence that the signers were elected on the selected chain and that the release anchor satisfies that network’s fork policy.</p>
     </header>
@@ -218,7 +218,13 @@
       <div class="link-list">
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47179596531/job/144514820529">MuSig2 wallet restart test</a>
       </div>
+      <p>The consolidated Lane A workflow passed on <code>main</code> at <code>42861d9</code>. It reran the PTLC, process recovery, branch replacement, disclosure-window, and nonce-restart controls. The Bitcoin regtest and Zeno checks passed on the same revision.</p>
+      <div class="link-list">
+        <a href="https://github.com/edgepillar/zenon-btc-vault/pull/25">Lane A consolidation</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47233444419/job/144706225888">Lane A verification on main</a>
+      </div>
       <p>The next gate requires audit coverage of the exact adaptor and MuSig2 nonce code, followed by a run that shares the witness across both chains.</p>
+      <a href="https://github.com/edgepillar/zenon-btc-vault/pull/23#issuecomment-7396003212">Public audit request</a>
     </section>
   </main>
 
