@@ -28,7 +28,7 @@
 
   <main id="main" class="wrap">
     <header class="section" aria-labelledby="title">
-      <p class="label scope">Devnet and regtest evidence · <time datetime="2026-12-04T16:51:00Z">4 Dec 2026, 16:51 UTC</time></p>
+      <p class="label scope">Devnet and regtest evidence · <time datetime="2026-12-04T19:32:00Z">4 Dec 2026, 19:32 UTC</time></p>
       <h1 id="title">Zenon <span>finality and authorization</span></h1>
       <p class="section-intro">The Vault’s devnet runner checks signed Momentum headers and Settlement state. An independent release verifier also needs evidence that the signers were elected on the selected chain and that the release anchor satisfies that network’s fork policy.</p>
     </header>
@@ -184,6 +184,14 @@
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47219041647/job/144656078033">Settlement and signed checkpoint replay</a>
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47181613501/job/144528480281">End-to-end run and confirmed regtest payout</a>
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47226421324/job/144681804934">Seven-archive release replay</a>
+      </div>
+      <h3 id="consolidated-release">Consolidated release with Bitcoin witness evidence</h3>
+      <p>Attempt 1 at Vault revision <code>19789ab</code> registered the Proof B instance and key before the isolated chain-69 Settlement submission. Settlement accepted the three-call Batch 4 at Momentum 125. The entry became eligible at 154. The checkpoint replay verified 31 Momentum signatures and six state paths through the cut at 184.</p>
+      <p>The gate refused the payout while Proof B was absent. After verification with the registered key, Bitcoin Core confirmed the exact 1,000,000-satoshi Taproot payout and sponsor in regtest block 107. The CSV refund height was 111. The receipt replay checked the funding block, header links and the witness commitment against the signed payout digest.</p>
+      <div class="link-list">
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47358549532/job/145134505018">Settlement, Proof B and regtest confirmation</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47358549532/artifacts/15880441149">Release receipt and checkpoint archive</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47358549532/artifacts/15880990132">Registered Proof B bundle</a>
       </div>
       <p>For Phase 2, the node must derive the batch from the next consecutive Settlement ordinals and bind the admitted deposit asset and amount for each payable call. The guest must replay the same inputs against the authenticated pre-state, including both successful authorizations and the refusals. The release instance must bind the resulting authorization to the source chain, Settlement domain, contract, Bitcoin network, funding outpoint and exact transaction. A later custody policy must account for the source deposit when the Bitcoin release confirms or its refund wins.</p>
       <div class="link-list">

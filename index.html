@@ -90,7 +90,7 @@
         <div>
           <h2 id="evidence-heading">What the lab has shown</h2>
         </div>
-        <p class="reviewed">Reviewed <time datetime="2026-12-04T16:51:00Z">4 Dec 2026, 16:51 UTC</time></p>
+        <p class="reviewed">Reviewed <time datetime="2026-12-04T19:32:00Z">4 Dec 2026, 19:32 UTC</time></p>
       </header>
       <article class="release-record">
         <div class="record-summary">
@@ -147,6 +147,14 @@
           </div>
         </article>
       </div>
+      <details class="earlier-evidence" id="consolidated-release">
+        <summary>Three-call Proof B release with a confirmed Bitcoin witness</summary>
+        <p>On the consolidated research revision, Settlement accepted Batch 4 at Momentum 125. The registered Proof B verified before Bitcoin Core confirmed the 1,000,000-satoshi Taproot payout and sponsor in regtest block 107. The receipt binds the confirmed witness to the original signed payout.</p>
+        <div class="link-list">
+          <a href="./finality.html#consolidated-release">Checkpoint, Proof B and witness evidence</a>
+          <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47358549532/job/145134505018">Confirmed release job</a>
+        </div>
+      </details>
       <details class="earlier-evidence" id="phase-2-acceptance">
         <summary>First seven-call Phase 2 acceptance</summary>
         <p>Settlement accepted the first Phase 2 Batch 4 at Momentum 138 and advanced the consumed input count from 4 to 11. A separate offline verifier accepted the same 256-byte Groth16 proof.</p>
