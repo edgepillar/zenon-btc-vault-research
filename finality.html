@@ -23,12 +23,12 @@
       <a href="#phase-2-release">Phase 2 release</a>
       <a href="#lane-a-recovery">Lane A recovery</a>
     </nav>
-    <a class="header-source" href="https://github.com/edgepillar/zenon-btc-vault/blob/0de7c5c44b51db11ba46211ef047d601fe7fc97c/.github/workflows/zeno-payable-proof-b-live.yml">Release workflow</a>
+    <a class="header-source" href="https://github.com/edgepillar/zenon-btc-vault/blob/8c35603d40a9c233e1c0903e058d3cad26a27669/.github/workflows/zeno-release-e2e.yml">Release workflow</a>
   </header>
 
   <main id="main" class="wrap">
     <header class="section" aria-labelledby="title">
-      <p class="label scope">Devnet and regtest evidence · <time datetime="2026-12-04T00:10:00Z">4 Dec 2026, 00:10 UTC</time></p>
+      <p class="label scope">Devnet and regtest evidence · <time datetime="2026-12-04T16:51:00Z">4 Dec 2026, 16:51 UTC</time></p>
       <h1 id="title">Zenon <span>finality and authorization</span></h1>
       <p class="section-intro">The Vault’s devnet runner checks signed Momentum headers and Settlement state. An independent release verifier also needs evidence that the signers were elected on the selected chain and that the release anchor satisfies that network’s fork policy.</p>
     </header>
@@ -73,20 +73,20 @@
         </article>
         <article>
           <h3>Weighted committee in BN254</h3>
-          <p>The fixture checked eight ordered BLS keys and 256-bit stake weights against a verifier-selected SHA3-256 commitment. It rejected a valid signature at exactly two-thirds weight and refused changes to the epoch, a weight or key order under the original commitment.</p>
-          <p>The circuit used 3,331,160 constraints. The first accepted witness solved in 1.63 seconds, with 3.28 GiB peak process memory across compilation and tests.</p>
-          <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47173196147/job/144491890701">Committed committee measurement</a>
+          <p>The Linux runs checked 8, 32, 64, and 100 ordered BLS keys and full-width 256-bit synthetic stakes. Each accepted the signed quorum and refused a valid signature below quorum under the same commitment.</p>
+          <p>The 100-member profile used 16,231,609 constraints, compiled in 114.00 seconds, solved the accepted witness in 8.27 seconds, and reached 12.40 GiB peak process memory. Setup and proving throughput remain open.</p>
+          <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47378336875">Committee scaling measurements</a>
         </article>
       </div>
       <h3>Which state root the ParentQC certifies</h3>
-      <p>A synthetic QC fixture bound consecutive v3 headers to the expected network, height and previous hash. It refused the successor’s state root in place of the certified parent’s root. The link added 189,180 constraints for a total of 3,520,340 in the same Linux measurement.</p>
+      <p>A synthetic QC fixture bound consecutive v3 headers to the expected network, height and previous hash. It refused the successor’s state root in place of the certified parent’s root. The link added 189,180 constraints to the eight-member profile for a total of 3,520,340. The accepted witness solved in 1.21 seconds.</p>
       <div class="link-list">
-        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47202293897/job/144596932912">ParentQC link measurement</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47378336875/job/145199345840">ParentQC link measurement</a>
       </div>
       <p>A Phase A release still needs canonical MomentumQC signing bytes, a consensus-authenticated committee and its epoch transitions, and the selected Bitcoin anchor and Settlement rules.</p>
       <div class="link-list">
-        <a href="https://github.com/edgepillar/zenon-btc-vault/blob/ff05edc15b868469828dcfb5f2fe7815a5395cf5/docs/checkpoint-verifier.md">Checkpoint profiles and measurements</a>
-        <a href="https://github.com/0x3639/zenon-consensus-upgrade/blob/e59730ae0a59ae3c62cc815de264ca5cb67e3ddd/website/docs/specification/virtual-momentum-projection.md#L102-L140">Momentum v3 and ParentQC specification</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/blob/8c35603d40a9c233e1c0903e058d3cad26a27669/docs/checkpoint-verifier.md#full-width-committee-scaling-and-parentqc">Checkpoint profiles and measurements</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/blob/8c35603d40a9c233e1c0903e058d3cad26a27669/docs/0x3639-phase-a-alignment.md">Alignment with the upstream Taproot commitment draft</a>
       </div>
     </section>
 
@@ -196,7 +196,12 @@
     </section>
     <section class="section" id="lane-a-recovery" aria-labelledby="lane-a-heading">
       <h2 id="lane-a-heading">Lane A recovery</h2>
-      <p class="section-intro">The bilateral BTC and ZNN pilot exercises recovery on each chain with synthetic funds. Its shared adaptor witness remains an integration gate.</p>
+      <p class="section-intro">The bilateral pilot used a confirmed Bitcoin Taproot witness to unlock a Zenon PTLC on an isolated node. The tests use synthetic funds and cover recovery on both chains.</p>
+      <p>For each adjusted nonce parity, regtest confirmed the sponsored payout in block 106. The recipient obtained the raw transaction from that confirmed block, extracted the 32-byte scalar, and matched it to the Zenon point lock before claiming the exact ZNN amount. The timeout scenario withheld completion and exercised the depositor’s Bitcoin refund at block 111 and the Zenon locker’s reclaim.</p>
+      <div class="link-list">
+        <a href="https://github.com/edgepillar/zenon-btc-vault/pull/26">Adaptor integration</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47377699137/job/145197063934">Confirmed-witness and refund tests on main</a>
+      </div>
       <div class="detail-grid">
         <article>
           <h3>Zenon process exit</h3>
@@ -223,7 +228,7 @@
         <a href="https://github.com/edgepillar/zenon-btc-vault/pull/25">Lane A consolidation</a>
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47233444419/job/144706225888">Lane A verification on main</a>
       </div>
-      <p>The next gate requires audit coverage of the exact adaptor and MuSig2 nonce code, followed by a run that shares the witness across both chains.</p>
+      <p>A completed signature can disclose the scalar in a public mempool before confirmation. The fixture recipient extracts only from the active confirmed block. Production use requires independent review of the pinned adaptor and nonce paths and assumptions for public relay, timing, and reorgs.</p>
       <a href="https://github.com/edgepillar/zenon-btc-vault/pull/23#issuecomment-7396003212">Public audit request</a>
     </section>
   </main>

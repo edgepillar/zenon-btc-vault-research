@@ -90,7 +90,7 @@
         <div>
           <h2 id="evidence-heading">What the lab has shown</h2>
         </div>
-        <p class="reviewed">Reviewed <time datetime="2026-12-03T22:37:00Z">3 Dec 2026, 22:37 UTC</time></p>
+        <p class="reviewed">Reviewed <time datetime="2026-12-04T16:51:00Z">4 Dec 2026, 16:51 UTC</time></p>
       </header>
       <article class="release-record">
         <div class="record-summary">
@@ -128,6 +128,24 @@
             <a href="https://github.com/edgepillar/zenon-btc-vault/blob/ae47f0d916e718008da5e4bcacdff70934a5b9f5/.github/scripts/fetch-accepted-release.sh#L111-L129">Replay inputs</a>
           </div>
         </article>
+        <article>
+          <p class="status status-verified">Confirmed on regtest</p>
+          <h3>Bitcoin witness opens a Zenon PTLC</h3>
+          <p>Both adjusted nonce parities confirmed a sponsored Taproot spend. The recipient extracted the 32-byte scalar from the confirmed Bitcoin transaction and used it to unlock the original Zenon PTLC. A separate timeout run confirmed the Bitcoin refund and the Zenon reclaim.</p>
+          <div class="link-list">
+            <a href="./finality.html#lane-a-recovery">Adaptor and recovery results</a>
+            <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47377699137/job/145197063934">Lane A verification on main</a>
+          </div>
+        </article>
+        <article>
+          <p class="status status-verified">Measured on Linux</p>
+          <h3>Phase A committee scaling</h3>
+          <p>BN254 circuit compilation and solving passed for 8, 32, 64, and 100 synthetic Pillars with 256-bit weights. The 100-member process reached 12.40 GiB peak memory. The eight-member ParentQC link added 189,180 constraints.</p>
+          <div class="link-list">
+            <a href="./finality.html#phase-a">Checkpoint measurements</a>
+            <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47378336875">Hosted measurement run</a>
+          </div>
+        </article>
       </div>
       <details class="earlier-evidence" id="phase-2-acceptance">
         <summary>First seven-call Phase 2 acceptance</summary>
@@ -147,7 +165,7 @@
           <a href="./finality.html#registered-single-vault">Registered release and independent replay</a>
           <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47183711150/job/144529718800">Taproot receipt test</a>
           <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47181613501">Fresh devnet and regtest run</a>
-          <a href="https://github.com/edgepillar/zenon-btc-vault/pull/18">Draft PR #18</a>
+          <a href="https://github.com/edgepillar/zenon-btc-vault/pull/18">Original Proof B proposal</a>
         </div>
       </details>
       <details class="earlier-evidence" id="multi-asset">
@@ -219,12 +237,12 @@
       <h2 id="roadmap-heading">What has to be proven next</h2>
       <ol class="roadmap">
         <li>
-          <p class="status status-review">Audit required</p>
-          <div><h3>Verify Proof B dependency audit coverage</h3><p>Match the pinned gnark and gnark-crypto revisions and the Groth16 verification paths used in the release against the upstream audit scopes.</p></div>
+          <p class="status status-review">Production gate</p>
+          <div><h3>Verify Proof B audit coverage</h3><p>Match the pinned gnark and gnark-crypto revisions, Groth16 verification paths, and Settlement-to-Taproot release composition against the review scopes.</p></div>
         </li>
         <li>
-          <p class="status">Audit required</p>
-          <div><h3>Use a 32-byte Schnorr adaptor secret</h3><p>Confirm audit coverage of adaptor signing and MuSig2 nonce handling before integration. Define how the encrypted secret is shown to match its public adaptor point.</p></div>
+          <p class="status status-review">Production gate</p>
+          <div><h3>Review the adaptor signing and nonce lifecycle</h3><p>The shared witness works in the isolated regtest. Independent review still needs to cover the pinned adaptor implementation, session binding, and nonce handling across restart.</p><p><a href="./finality.html#lane-a-recovery">Read the adaptor evidence</a></p></div>
         </li>
         <li>
           <p class="status">Parked</p>
@@ -232,11 +250,11 @@
         </li>
         <li>
           <p class="status">Research</p>
-          <div><h3>Verify the Zenon release checkpoint independently</h3><p>Phase A fixtures checked a proposed Bitcoin anchor and measured a weighted committee and the ParentQC header link in BN254. A release profile still needs the consensus-authenticated committee and canonical MomentumQC vectors.</p><p><a href="./finality.html#phase-a">Phase A measurements and requirements</a></p></div>
+          <div><h3>Verify the Zenon release checkpoint independently</h3><p>The Phase A fixtures checked a Bitcoin anchor vector and measured full-width committees and the ParentQC link. A release profile still needs an authenticated epoch committee and canonical MomentumQC and Bitcoin commitment vectors.</p><p><a href="./finality.html#phase-a">Phase A measurements and requirements</a></p></div>
         </li>
         <li>
           <p class="status">Pilot research</p>
-          <div><h3>Qualify bilateral BTC and ZNN recovery</h3><p>The isolated Zenon node recovered after process exit and after a same-height branch replacement. The timing gate rejected stale and reclaimed lock observations. Shared-witness recovery depends on audited adaptor and nonce handling.</p><p><a href="./finality.html#lane-a-recovery">Read the recovery evidence</a></p></div>
+          <div><h3>Qualify bilateral BTC and ZNN recovery</h3><p>The isolated tests cover process exit, branch replacement, and both refunds. A deployment needs explicit timing assumptions for disclosure of a completed signature and for reorgs after either leg confirms.</p><p><a href="./finality.html#lane-a-recovery">Read the recovery evidence</a></p></div>
         </li>
       </ol>
     </section>
