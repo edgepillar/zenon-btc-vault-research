@@ -27,7 +27,7 @@
 
   <main id="main" class="wrap">
     <header class="section" aria-labelledby="title">
-      <p class="label scope">Source review and hosted measurement · <time datetime="2026-12-03T22:49:00Z">3 Dec 2026, 22:49 UTC</time></p>
+      <p class="label scope">Source review and hosted measurement · <time datetime="2026-12-04T01:34:00Z">4 Dec 2026, 01:34 UTC</time></p>
       <h1 id="title">BABE <span>and Proof B</span></h1>
       <p class="section-intro">The archived SP1 proof for the two-vault Phase 2 release verified with three public inputs in Arkworks and g16. BABE setup, secret opening, and the Bitcoin dispute graph remain open for this proof.</p>
     </header>
@@ -132,11 +132,13 @@
     </section>
 
     <section class="section" id="qualification" aria-labelledby="qualification-heading">
-      <h2 id="qualification-heading">What a Vault test must preserve</h2>
-      <p class="section-intro">Preserve the accepted Settlement state, checkpoint checks, authorization paths, funded Bitcoin targets, and signed transaction digest in the setup for the projected key. Measure retained data, temporary storage, setup and opening, then exercise the payout and both dispute outcomes on regtest.</p>
-      <p>The GOAT BABE crate’s reuse license and audit scope remain unverified for the reviewed revisions. The published GOAT bridge review covers the node state machine. The next integration gate requires a licensed and audited implementation for the setup, garbling, and opening path.</p>
+      <h2 id="qualification-heading">Backend qualification is parked</h2>
+      <p class="section-intro">Experiments resume after identifying a publicly reviewable backend, confirming its reuse license, and verifying an audit of the exact revision that covers setup, garbling, opening, and the Vault release binding.</p>
+      <p>The GOAT BABE crate’s reuse license and audit scope remain unverified for the reviewed revisions. The published GOAT bridge review covers the node state machine.</p>
+      <p>A future Vault test must preserve the accepted Settlement state, checkpoint checks, authorization paths, funded Bitcoin targets, and signed transaction digest. It must measure retained data, temporary storage, setup and opening, and exercise the payout and both dispute outcomes on regtest.</p>
       <div class="link-list">
-        <a href="https://github.com/edgepillar/zenon-btc-vault/blob/38f2209af03cb191083630549bc6f3cf3d603ea8/docs/babe-release-comparison.md#goat-qualification-status">Reviewed revisions and gaps</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/blob/95ab2fa1f51519b5332a41c302f3b615a2d915ee/docs/babe-release-comparison.md#integration-decision">Recorded integration decision</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/pull/23#issuecomment-7396003212">Public audit request</a>
         <a href="https://www.goat.network/news/model-checking-the-goat-bitvm3-bridge">GOAT review scope</a>
       </div>
     </section>
