@@ -127,6 +127,10 @@
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47516438784">Phase 1 for the restricted asset build</a>
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47517114168/job/145665028806">Refund-key authorization and payouts</a>
       </div>
+      <p>The isolated devnet registrar now assigns each funding outpoint once within the immutable vault. The handoff finalized refusals for an unauthorized assignment and an attempt to assign the same output to another caller. It checked the assigned caller and registered deposit against the same source state as each payout authorization. Both Bitcoin spends confirmed before the CSV refund height. The registrar remains a trust assumption of the fixture.</p>
+      <div class="link-list">
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47521113548/job/145677464603">Outpoint assignment and payout handoff</a>
+      </div>
       <p>A separate Phase 1 run restored 107 blocks through its funding tip on a fresh Bitcoin Core node with wallet support disabled. It confirmed both original Taproot spends and their signed sponsor transactions before block 113.</p>
       <div class="link-list">
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46928586296/job/143630602531">Wallet-disabled confirmation</a>
