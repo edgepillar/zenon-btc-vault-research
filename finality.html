@@ -153,6 +153,12 @@
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47550510167/artifacts/15947693840">Header views and refund receipt</a>
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47550353829/job/145768379638">Equal-work and higher-work refusal controls</a>
       </div>
+      <p>PR #43 reopens both isolated Bitcoin nodes immediately before recording the refund and before claiming the source deposit refund. Each check verifies the same Bitcoin refund on the current selected view. A valid chain extension passed in regtest, while a higher-work replacement stopped the stale handoff. The isolated Phase 1 run completed both checks before the corresponding calls and confirmed the original depositor's Zenon L1 receive. Recovery after a recorded refund remains open.</p>
+      <div class="link-list">
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47557116070/job/145789785401">Live refund checks through Zenon L1 receipt</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47557116070/artifacts/15950950659">Refund recheck receipt</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47556932991/job/145789240300">Extension and stale-receipt controls</a>
+      </div>
       <p>A separate Phase 1 run restored 107 blocks through its funding tip on a fresh Bitcoin Core node with wallet support disabled. It confirmed both original Taproot spends and their signed sponsor transactions before block 113.</p>
       <div class="link-list">
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46928586296/job/143630602531">Wallet-disabled confirmation</a>
