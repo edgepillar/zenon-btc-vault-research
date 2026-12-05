@@ -74,9 +74,16 @@
         <article>
           <h3>Weighted committee in BN254</h3>
           <p>The Linux runs checked 8, 32, 64, and 100 ordered BLS keys and full-width 256-bit synthetic stakes. Each accepted the signed quorum and refused a valid signature below quorum under the same commitment.</p>
-          <p>The 100-member profile used 16,231,609 constraints, compiled in 114.00 seconds, solved the accepted witness in 8.27 seconds, and reached 12.40 GiB peak process memory. Setup and proving throughput remain open.</p>
+          <p>The 100-member profile used 16,231,609 constraints, compiled in 114.00 seconds, solved the accepted witness in 8.27 seconds, and reached 12.40 GiB peak process memory.</p>
           <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47378336875">Committee scaling measurements</a>
         </article>
+      </div>
+      <h3 id="phase-a-groth16">Groth16 proof and key costs</h3>
+      <p>Independent Linux processes performed setup, proved a full-width weighted quorum, verified the proof, and rejected a changed public signer set. At 8 members setup took 446.27 seconds and proving took 21.16 seconds. At 32 members setup took 860.77 seconds and proving took 37.30 seconds.</p>
+      <p>The measured proving keys were 708.23 and 1,387.09 MiB, with 6.15 and 10.75 GiB peak RSS. Extending the measured memory slope gives estimates of 16.79 GiB for 64 members and 23.61 GiB for 100 members. The larger profiles have compile-and-solve evidence.</p>
+      <div class="link-list">
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47510046919">Hosted Groth16 measurements</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/blob/671d4ed5fd6e4ec249390319f996401afabc3244/docs/checkpoint-verifier.md#groth16-feasibility">Key sizes, component costs and epoch design</a>
       </div>
       <h3>Which state root the ParentQC certifies</h3>
       <p>A synthetic QC fixture bound consecutive v3 headers to the expected network, height and previous hash. It refused the successor’s state root in place of the certified parent’s root. The link added 189,180 constraints to the eight-member profile for a total of 3,520,340. The accepted witness solved in 1.21 seconds.</p>
@@ -235,9 +242,11 @@
       <h2 id="lane-a-heading">Lane A recovery</h2>
       <p class="section-intro">The bilateral pilot used a confirmed Bitcoin Taproot witness to unlock a Zenon PTLC on an isolated node. The tests use synthetic funds and cover recovery on both chains.</p>
       <p>For each adjusted nonce parity, regtest confirmed the sponsored payout in block 106. The recipient obtained the raw transaction from that confirmed block, extracted the 32-byte scalar, and matched it to the Zenon point lock before claiming the exact ZNN amount. The timeout scenario withheld completion and exercised the depositor’s Bitcoin refund at block 111 and the Zenon locker’s reclaim.</p>
+      <p>In the two-party fixture each process generated its signing key and nonce privately and checked the other signer’s partial signature. After the Zenon node credited the disclosed unlock, a one-block Bitcoin reorg removed the confirmation. The exact signed parent and sponsor reconfirmed on the replacement branch at height 106 before the refund window closed.</p>
       <div class="link-list">
         <a href="https://github.com/edgepillar/zenon-btc-vault/pull/26">Adaptor integration</a>
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47377699137/job/145197063934">Confirmed-witness and refund tests on main</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47509371244/job/145640870242">Two-party signing and post-disclosure reorg</a>
       </div>
       <div class="detail-grid">
         <article>

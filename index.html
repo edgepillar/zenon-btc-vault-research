@@ -90,7 +90,7 @@
         <div>
           <h2 id="evidence-heading">What the lab has shown</h2>
         </div>
-        <p class="reviewed">Reviewed <time datetime="2026-12-05T10:24:00Z">5 Dec 2026, 10:24 UTC</time></p>
+        <p class="reviewed">Reviewed <time datetime="2026-12-05T10:52:00Z">5 Dec 2026, 10:52 UTC</time></p>
       </header>
       <article class="release-record">
         <div class="record-summary">
@@ -131,19 +131,19 @@
         <article>
           <p class="status status-verified">Confirmed on regtest</p>
           <h3>Bitcoin witness opens a Zenon PTLC</h3>
-          <p>Both adjusted nonce parities confirmed a sponsored Taproot spend. The recipient extracted the 32-byte scalar from the confirmed Bitcoin transaction and used it to unlock the original Zenon PTLC. A separate timeout run confirmed the Bitcoin refund and the Zenon reclaim.</p>
+          <p>Two independent signers passed both nonce parities, stale-nonce and changed-spend checks, and the refund path. After the confirmed Zenon PTLC unlock, the original signed Bitcoin spend reconfirmed on a replacement regtest branch.</p>
           <div class="link-list">
             <a href="./finality.html#lane-a-recovery">Adaptor and recovery results</a>
-            <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47377699137/job/145197063934">Lane A verification on main</a>
+            <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47509371244/job/145640870242">Two-party Lane A verification</a>
           </div>
         </article>
         <article>
           <p class="status status-verified">Measured on Linux</p>
           <h3>Phase A committee scaling</h3>
-          <p>BN254 circuit compilation and solving passed for 8, 32, 64, and 100 synthetic Pillars with 256-bit weights. The 100-member process reached 12.40 GiB peak memory. The eight-member ParentQC link added 189,180 constraints.</p>
+          <p>Real BN254 Groth16 setup, proving, and verification passed at 8 and 32 synthetic Pillars, with peak memory of 6.15 and 10.75 GiB. The compile-and-solve measurements extend to 100 members.</p>
           <div class="link-list">
             <a href="./finality.html#phase-a">Checkpoint measurements</a>
-            <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47378336875">Hosted measurement run</a>
+            <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47510046919">Groth16 measurement run</a>
           </div>
         </article>
       </div>
@@ -248,9 +248,9 @@
         <li>
           <p class="status">Research</p>
           <div>
-            <h3>Qualify two-party Lane A signing</h3>
-            <p>The archived payable run completed Settlement, Proof B, and both Taproot confirmations. The next fixture tests independent adaptor signers and recovery after disclosure on an isolated Bitcoin chain.</p>
-            <p><a href="./finality.html#fresh-paired-capture">Read the two-payout evidence</a> · <a href="https://github.com/edgepillar/zenon-btc-vault/pull/30">Follow the two-party tests</a></p>
+            <h3>Qualify a reusable epoch committee proof</h3>
+            <p>Groth16 proving passed at 8 and 32 Pillars. The larger committee estimates motivate testing whether an epoch proof can reuse roster and membership checks while binding each checkpoint to its signed quorum.</p>
+            <p><a href="./finality.html#phase-a-groth16">Read the measured costs and estimates</a></p>
           </div>
         </li>
         <li>
