@@ -110,8 +110,9 @@
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46928586296/job/143630602531">Wallet-disabled confirmation</a>
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46928586296/artifacts/15634059434">Confirmation receipt</a>
       </div>
-      <p>PR #19 moved the Phase 1 handoff into the existing Zeno release workflow. Attempt 1 at <code>69bab0e</code> built and tested the pinned contract, verified both Settlement authorization paths and confirmed both original signed payouts before their CSV refund heights.</p>
+      <p>PR #19 merged the Phase 1 research fixture into the existing Zeno release workflow at <code>7dca093</code>. Attempt 1 at <code>69bab0e</code> built and tested the pinned contract, verified both Settlement authorization paths and confirmed both original signed payouts before their CSV refund heights.</p>
       <div class="link-list">
+        <a href="https://github.com/edgepillar/zenon-btc-vault/pull/19">Merged research fixture</a>
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47414253048/job/145325636795">Consolidated Phase 1 handoff</a>
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47414253048/artifacts/15884578989">Handoff receipt</a>
       </div>
@@ -147,13 +148,16 @@
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46933478832/job/143648633891">Paired Core proof</a>
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46978917384/job/143814148998">Paired recursive proof workflow</a>
       </div>
-      <h3 id="fresh-paired-capture">Fresh paired capture and Settlement preflight</h3>
+      <h3 id="fresh-paired-capture">Fresh paired capture and Core proof</h3>
       <p>PR #20 captured seven admitted calls at <code>f85ea15</code>, preserving the checkpoint and both pre-signed Bitcoin packages. The replay at <code>26c7d47</code> checked the original packages on wallet-disabled regtest and recorded the Proof B instance for this capture.</p>
-      <p>The native check at <code>a6dfa42</code> restored that checkpoint, rederived the payable journal and confirmed that the calls remained unconsumed. The next milestone is to produce and verify the fresh Core and Groth16 proofs, accept the batch in Settlement, verify the registered Proof B and confirm both original signed payouts.</p>
+      <p>The native check at <code>a6dfa42</code> restored that checkpoint, rederived the payable journal and confirmed that the calls remained unconsumed. The recovery run at <code>4129b67</code> produced and verified a 400,439,271-byte Core proof in 2 hours, 51 minutes and 52 seconds. The proof manifest matched the original input manifest, journal and paired registration.</p>
+      <p>PR #20 pinned the verified archive at <code>f22973f</code>. The next workflow compresses that proof and verifies the outer proof and Groth16 fixture before the devnet Settlement submission. Proof B and both Bitcoin confirmations follow the accepted Settlement receipt.</p>
       <div class="link-list">
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47438495555/job/145409753458">Fresh paired capture</a>
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47440946098/job/145418213064">Registration replay</a>
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47443522910/job/145427061790">Native Settlement preflight</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47457887459/job/145475857221">Verified Core proof</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47475563957">Fresh paired recursion</a>
         <a href="https://github.com/edgepillar/zenon-btc-vault/pull/20">Payable research PR</a>
       </div>
       <h3 id="phase-2-release">Two-vault Phase 2 release</h3>
@@ -177,10 +181,12 @@
       <p>At <code>2ebeed6</code>, the consolidated confirmation job replayed the archived Proof A and Proof B and confirmed both archived original packages on wallet-disabled regtest.</p>
       <div class="link-list">
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47445281701/job/145433049169">Consolidated archive confirmation</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47469603898/job/145514717389">Archive confirmation after PR #19</a>
       </div>
       <p>A separate replay verified the original Proof A and Proof B and restored the Bitcoin funding chain. The release guard refused both payouts at tip 112, just before the first eligible refund block at height 113. It also refused both payouts after the same funding transactions reconfirmed in a different block at height 107. Both vault outputs remained unspent.</p>
       <div class="link-list">
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47187335227/job/144542858517">Proof B cutoff and funding reorganization replay</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47470021611/job/145516071837">Refusal controls after PR #19</a>
       </div>
       <p>The result uses synthetic regtest funds and the isolated devnet's recorded checkpoint and signer set. Independent Pillar election and fork-choice verification, dependency audit coverage, and custody reconciliation remain open.</p>
       <h3 id="registered-single-vault">Registered single-vault release</h3>
