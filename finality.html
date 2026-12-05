@@ -159,11 +159,17 @@
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47557116070/artifacts/15950950659">Refund recheck receipt</a>
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47556932991/job/145789240300">Extension and stale-receipt controls</a>
       </div>
-      <p>PR #44 exercised a Bitcoin branch change after the registrar recorded the refund on Zenon. The registrar held the refund while the original block was absent from the selected branch. The same signed Bitcoin transaction reconfirmed in a new block. The registrar updated the anchor, the contract refused the old revision, and the current claim produced the confirmed Zenon L1 receive for the original depositor. Payout authorization stayed closed throughout. The hold depends on the registrar, and a reorg after the source claim still needs a recovery policy.</p>
+      <p>PR #44 exercised a Bitcoin branch change after the registrar recorded the refund on Zenon. The registrar held the refund while the original block was absent from the selected branch. The same signed Bitcoin transaction reconfirmed in a new block. The registrar updated the anchor, the contract refused the old revision, and the current claim produced the confirmed Zenon L1 receive for the original depositor. Payout authorization stayed closed throughout. The hold depends on the registrar.</p>
       <div class="link-list">
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47563525234/job/145810006257">Refund hold and reanchor through Zenon L1 receipt</a>
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47563525234/artifacts/15953482451">Recovery evidence</a>
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47563352087/job/145809439526">Bitcoin reconfirmation control</a>
+      </div>
+      <p>PR #45 exercised a Bitcoin branch change after the Zenon claim finalized. The operator flow deferred L1 delivery while the previous proof was stale. The original outbox remained unprocessed and the L1 release counter was unchanged. The same signed refund reconfirmed, and the flow verified the new evidence before relay and release of the original outbox. The depositor's L1 receive confirmed once. Settlement relay and release calls are also available to other senders. A reorg after L1 payment still needs a recovery policy.</p>
+      <div class="link-list">
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47570365219/job/145831563868">Deferred delivery through the original Zenon L1 outbox</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47570365219/artifacts/15956472123">Bitcoin rechecks and delivery evidence</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47570200288/job/145831039946">Second branch change controls</a>
       </div>
       <p>A separate Phase 1 run restored 107 blocks through its funding tip on a fresh Bitcoin Core node with wallet support disabled. It confirmed both original Taproot spends and their signed sponsor transactions before block 113.</p>
       <div class="link-list">
