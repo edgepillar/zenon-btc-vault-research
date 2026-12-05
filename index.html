@@ -90,7 +90,7 @@
         <div>
           <h2 id="evidence-heading">What the lab has shown</h2>
         </div>
-        <p class="reviewed">Reviewed <time datetime="2026-12-05T10:52:00Z">5 Dec 2026, 10:52 UTC</time></p>
+        <p class="reviewed">Reviewed <time datetime="2026-12-05T11:02:00Z">5 Dec 2026, 11:02 UTC</time></p>
       </header>
       <article class="release-record">
         <div class="record-summary">
@@ -139,7 +139,7 @@
         </article>
         <article>
           <p class="status status-verified">Measured on Linux</p>
-          <h3>Phase A committee scaling</h3>
+          <h3>Committee proving benchmarks</h3>
           <p>Real BN254 Groth16 setup, proving, and verification passed at 8 and 32 synthetic Pillars, with peak memory of 6.15 and 10.75 GiB. The compile-and-solve measurements extend to 100 members.</p>
           <div class="link-list">
             <a href="./finality.html#phase-a">Checkpoint measurements</a>
@@ -248,8 +248,8 @@
         <li>
           <p class="status">Research</p>
           <div>
-            <h3>Qualify a reusable epoch committee proof</h3>
-            <p>Groth16 proving passed at 8 and 32 Pillars. The larger committee estimates motivate testing whether an epoch proof can reuse roster and membership checks while binding each checkpoint to its signed quorum.</p>
+            <h3>Evaluate a reusable epoch proof for Stage 2</h3>
+            <p>Groth16 proving passed at 8 and 32 Pillars in the synthetic committee fixture. Evaluate reusable roster and membership checks against the Stage 2 manifest, v4 certificate and stake bounds.</p>
             <p><a href="./finality.html#phase-a-groth16">Read the measured costs and estimates</a></p>
           </div>
         </li>
@@ -267,7 +267,7 @@
         </li>
         <li>
           <p class="status">Research</p>
-          <div><h3>Verify the Zenon release checkpoint independently</h3><p>The Phase A fixtures checked a Bitcoin anchor vector and measured full-width committees and the ParentQC link. A release profile still needs an authenticated epoch committee and canonical MomentumQC and Bitcoin commitment vectors.</p><p><a href="./finality.html#phase-a">Phase A measurements and requirements</a></p></div>
+          <div><h3>Verify the Stage 2 release checkpoint</h3><p>Momentum-Mahi v5 targets Momentum v4 certificates for Bitcoin checkpointing. A release profile needs the authenticated epoch manifest, the exact v4 signing transcript and a matched Bitcoin commitment vector.</p><p><a href="./finality.html#phase-a">Checkpoint measurements and Stage 2 requirements</a></p></div>
         </li>
         <li>
           <p class="status">Pilot research</p>

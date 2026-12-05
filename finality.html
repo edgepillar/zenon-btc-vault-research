@@ -63,7 +63,7 @@
     </section>
 
     <section class="section" id="phase-a" aria-labelledby="phase-a-heading">
-      <h2 id="phase-a-heading">Phase A checkpoint research</h2>
+      <h2 id="phase-a-heading">Checkpoint research and the Stage 2 target</h2>
       <p>The Vault’s CheckpointVerifier draft separates checkpoint authentication and Settlement eligibility from the release circuit. The Phase A measurements cover a proposed Bitcoin anchor, weighted committees and the link between consecutive v3 headers.</p>
       <div class="detail-grid section-intro">
         <article>
@@ -90,10 +90,11 @@
       <div class="link-list">
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47378336875/job/145199345840">ParentQC link measurement</a>
       </div>
-      <p>A Phase A release still needs canonical MomentumQC signing bytes, a consensus-authenticated committee and its epoch transitions, and the selected Bitcoin anchor and Settlement rules.</p>
+      <p>Momentum-Mahi v5 retires the linear Phase A profile. Stage 1 keeps 10-second DPoS with the v3 state root. Its Bitcoin checkpoint track follows Stage 2 and Momentum v4. The v3 ParentQC measurements provide historical cost and binding controls. Stage 2 requires canonical MomentumQC signing bytes, an authenticated epoch manifest, and the matched Bitcoin anchor.</p>
       <div class="link-list">
         <a href="https://github.com/edgepillar/zenon-btc-vault/blob/8c35603d40a9c233e1c0903e058d3cad26a27669/docs/checkpoint-verifier.md#full-width-committee-scaling-and-parentqc">Checkpoint profiles and measurements</a>
-        <a href="https://github.com/edgepillar/zenon-btc-vault/blob/8c35603d40a9c233e1c0903e058d3cad26a27669/docs/0x3639-phase-a-alignment.md">Alignment with the upstream Taproot commitment draft</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/blob/dd68208bf759d32b0c09f8eea7795d13ddffec99/docs/0x3639-phase-a-alignment.md">Stage 2 alignment and vector draft</a>
+        <a href="https://github.com/0x3639/zenon-consensus-upgrade/blob/242c63c567ad69dcd7388043a6b904a30e62a3e4/website/docs/roadmap/hostile-review-v4-disposition.md#L29">Upstream Phase A disposition</a>
       </div>
     </section>
 
