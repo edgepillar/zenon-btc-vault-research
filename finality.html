@@ -147,6 +147,12 @@
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47543957626/artifacts/15943859536">Funding and refund proof receipt</a>
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47543791994/job/145747744030">Funding refusal controls</a>
       </div>
+      <p>PR #42 compares two validated Bitcoin regtest header views before vault admission and again before the Zenon refund relay. The fixture seeds a second isolated node with the common prefix, then that node mines a competing branch. The Rust selector uses accumulated work over the two supplied views. A conflict at equal work stops the operation, as does a higher-work branch on the observer. The hosted handoff preserved both payouts and completed the original depositor's Zenon L1 refund.</p>
+      <div class="link-list">
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47550510167/job/145768887169">Two-view handoff through Zenon L1 receipt</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47550510167/artifacts/15947693840">Header views and refund receipt</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47550353829/job/145768379638">Equal-work and higher-work refusal controls</a>
+      </div>
       <p>A separate Phase 1 run restored 107 blocks through its funding tip on a fresh Bitcoin Core node with wallet support disabled. It confirmed both original Taproot spends and their signed sponsor transactions before block 113.</p>
       <div class="link-list">
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46928586296/job/143630602531">Wallet-disabled confirmation</a>
