@@ -122,6 +122,11 @@
       <div class="link-list">
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47515998157">Asset admission and refund record</a>
       </div>
+      <p>The ZNN and QSR admission build passed a fresh Phase 1 handoff. A later run with the same WASM verified both release authorizations using the CSV refund keys from the funded Bitcoin descriptors. Each message bound the deployed contract, caller, asset, funding block, and exact signed payout. Bitcoin Core confirmed the 1,000,000-sat and 1,250,000-sat payouts at heights 109 and 110, before the CSV refund height of 113.</p>
+      <div class="link-list">
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47516438784">Phase 1 for the restricted asset build</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47517114168/job/145665028806">Refund-key authorization and payouts</a>
+      </div>
       <p>A separate Phase 1 run restored 107 blocks through its funding tip on a fresh Bitcoin Core node with wallet support disabled. It confirmed both original Taproot spends and their signed sponsor transactions before block 113.</p>
       <div class="link-list">
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46928586296/job/143630602531">Wallet-disabled confirmation</a>
