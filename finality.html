@@ -92,11 +92,13 @@
       </div>
       <p>Momentum-Mahi v5 retires the linear Phase A profile. Stage 1 keeps 10-second DPoS with the v3 state root. Its Bitcoin checkpoint track follows Stage 2 and Momentum v4. The v3 ParentQC measurements provide historical cost and binding controls. Stage 2 requires canonical MomentumQC signing bytes, an authenticated epoch manifest, and the matched Bitcoin anchor.</p>
       <p>A native synthetic fixture reused one selected epoch roster to check two signed checkpoint hashes. It exercised registered-key proofs of possession, checked 128-bit stake and the strict weighted quorum. The fixture uses its own manifest encoding, bitmap order and signature domains.</p>
+      <p>One regtest job verified the BLS seal of a synthetic header and carried the digest of the 95-byte checkpoint preimage into a mined Taproot output. The Bitcoin verifier required six descendant blocks, refused a changed digest and accepted a fresh inclusion proof after the same transaction reconfirmed at height 102 on the heavier branch. Canonical Momentum v4 bytes and consensus-authenticated epoch selection still need upstream vectors.</p>
       <div class="link-list">
         <a href="https://github.com/edgepillar/zenon-btc-vault/blob/8c35603d40a9c233e1c0903e058d3cad26a27669/docs/checkpoint-verifier.md#full-width-committee-scaling-and-parentqc">Checkpoint profiles and measurements</a>
         <a href="https://github.com/edgepillar/zenon-btc-vault/blob/e77a248111b6ab0564cfa72565bb857e65d0e5c7/docs/0x3639-phase-a-alignment.md">Stage 2 alignment and vector draft</a>
         <a href="https://github.com/edgepillar/zenon-btc-vault/blob/631365c22c1557b3570fad4d885076d12daf1fd2/research/phase-a-bitcoin-spv/tests/stage_2_taproot_candidate.txt">Tested 95-byte Taproot candidate</a>
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47513909621">Epoch roster and seal fixture checks</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47515120742">Certified fixture and Bitcoin regtest</a>
         <a href="https://github.com/0x3639/zenon-consensus-upgrade/blob/242c63c567ad69dcd7388043a6b904a30e62a3e4/website/docs/roadmap/hostile-review-v4-disposition.md#L29">Upstream Phase A disposition</a>
       </div>
     </section>
