@@ -135,6 +135,12 @@
       <div class="link-list">
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47531129834/job/145708336401">CSV refund and Zenon L1 receive</a>
       </div>
+      <p>PR #40 verified the Bitcoin refund before the registrar recorded it on Zenon. The Rust verifier checked funding inclusion, header work on the selected regtest branch, and the exact Taproot CSV witness. The isolated handoff again completed the original depositor's Zenon L1 receive. A separate Bitcoin-only run rejected the old refund after the fixture selected a higher-work replacement branch. Bitcoin Core supplies the selected tip. Production needs authenticated chain selection and a policy for reorgs after L1 credit.</p>
+      <div class="link-list">
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47537553710/job/145728274697">Bitcoin proof and Zenon L1 receive</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47537553710/artifacts/15942461184">Replayable handoff receipt</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47537422090/job/145727862430">Replacement branch refusal</a>
+      </div>
       <p>A separate Phase 1 run restored 107 blocks through its funding tip on a fresh Bitcoin Core node with wallet support disabled. It confirmed both original Taproot spends and their signed sponsor transactions before block 113.</p>
       <div class="link-list">
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46928586296/job/143630602531">Wallet-disabled confirmation</a>
