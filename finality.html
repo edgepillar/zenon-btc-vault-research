@@ -118,6 +118,10 @@
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46892305108/job/143499333897">Settlement and regtest run</a>
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46892305108/artifacts/15612472134">State proofs and payout receipt</a>
       </div>
+      <p>The current WASM fixture admits native ZNN and QSR deposits. In the pinned executor, an unsupported deposit produced an exact refund record for the depositor and left the outpoint available for a valid registration. The contract test covers the refund record before L1 settlement.</p>
+      <div class="link-list">
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47515998157">Asset admission and refund record</a>
+      </div>
       <p>A separate Phase 1 run restored 107 blocks through its funding tip on a fresh Bitcoin Core node with wallet support disabled. It confirmed both original Taproot spends and their signed sponsor transactions before block 113.</p>
       <div class="link-list">
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46928586296/job/143630602531">Wallet-disabled confirmation</a>
