@@ -148,16 +148,20 @@
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46933478832/job/143648633891">Paired Core proof</a>
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46978917384/job/143814148998">Paired recursive proof workflow</a>
       </div>
-      <h3 id="fresh-paired-capture">Fresh paired capture and Core proof</h3>
+      <h3 id="fresh-paired-capture">Fresh paired Settlement acceptance</h3>
       <p>PR #20 captured seven admitted calls at <code>f85ea15</code>, preserving the checkpoint and both pre-signed Bitcoin packages. The replay at <code>26c7d47</code> checked the original packages on wallet-disabled regtest and recorded the Proof B instance for this capture.</p>
       <p>The native check at <code>a6dfa42</code> restored that checkpoint, rederived the payable journal and confirmed that the calls remained unconsumed. The recovery run at <code>4129b67</code> produced and verified a 400,439,271-byte Core proof in 2 hours, 51 minutes and 52 seconds. The proof manifest matched the original input manifest, journal and paired registration.</p>
-      <p>PR #20 pinned the verified archive at <code>f22973f</code>. The next workflow compresses that proof and verifies the outer proof and Groth16 fixture before the devnet Settlement submission. Proof B and both Bitcoin confirmations follow the accepted Settlement receipt.</p>
+      <p>At <code>f22973f</code>, recursion produced a 256-byte Groth16 proof for the same journal. The restored chain-69 devnet accepted domain 1, Batch 4 at Momentum 140, advancing the consumed input count from 4 to 11. The batch became eligible at Momentum 169. An offline replay verified 31 Momentum signatures and six state paths through the cut at Momentum 199.</p>
+      <p>The acceptance receipt binds the proof, checkpoint and paired capture to the registered two-payout instance. Proof B generation and verification follow that receipt, and Bitcoin regtest confirmation follows Proof B.</p>
       <div class="link-list">
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47438495555/job/145409753458">Fresh paired capture</a>
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47440946098/job/145418213064">Registration replay</a>
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47443522910/job/145427061790">Native Settlement preflight</a>
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47457887459/job/145475857221">Verified Core proof</a>
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47475563957">Fresh paired recursion</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47475563957/job/145602641596">Settlement acceptance and signed replay</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47475563957/artifacts/15924035145">Acceptance archive</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47475563957/job/145606294659">Fresh Proof B run</a>
         <a href="https://github.com/edgepillar/zenon-btc-vault/pull/20">Payable research PR</a>
       </div>
       <h3 id="phase-2-release">Two-vault Phase 2 release</h3>
