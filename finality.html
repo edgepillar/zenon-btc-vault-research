@@ -141,6 +141,12 @@
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47537553710/artifacts/15942461184">Replayable handoff receipt</a>
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47537422090/job/145727862430">Replacement branch refusal</a>
       </div>
+      <p>PR #41 verified all three Bitcoin funding outputs before the registrar assigned them on Zenon. A Rust verifier checked the funding transactions and Merkle proofs, a descendant block, and each exact Taproot script and amount. The handoff reopened the same selected Bitcoin tip, confirmed both payouts, and completed the third vault's refund through a confirmed Zenon L1 receive. Bitcoin Core supplies the selected tip and UTXO view.</p>
+      <div class="link-list">
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47543957626/job/145748253924">Funding proof through Zenon L1 receive</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47543957626/artifacts/15943859536">Funding and refund proof receipt</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47543791994/job/145747744030">Funding refusal controls</a>
+      </div>
       <p>A separate Phase 1 run restored 107 blocks through its funding tip on a fresh Bitcoin Core node with wallet support disabled. It confirmed both original Taproot spends and their signed sponsor transactions before block 113.</p>
       <div class="link-list">
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46928586296/job/143630602531">Wallet-disabled confirmation</a>
