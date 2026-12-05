@@ -112,7 +112,7 @@
         <div><dt>QSR vault</dt><dd>Batch 9 · 1,250,000 sats · regtest block 110</dd></div>
         <div><dt>CSV refund height</dt><dd>Regtest block 113 for both outpoints</dd></div>
       </dl>
-      <p>Bitcoin Core confirmed the exact registered transaction bytes before the refund height. The run uses the isolated devnet's local Momentum checkpoints and Phase 1 executor attestations. Deposits remain in contract custody. Refund reconciliation and independent Zenon consensus finality remain open.</p>
+      <p>Bitcoin Core confirmed the exact registered transaction bytes before the refund height. The run uses the isolated devnet's local Momentum checkpoints and Phase 1 executor attestations. That run left its deposits in contract custody. Independent Zenon consensus finality remains open.</p>
       <div class="link-list">
         <a href="https://github.com/edgepillar/zenon-btc-vault/tree/063eb81102b4646d49fed1cde66925f6e7123e44/research/zeno-multi-asset-vault">Exact run source</a>
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46892305108/job/143499333897">Settlement and regtest run</a>
@@ -130,6 +130,10 @@
       <p>The isolated devnet registrar now assigns each funding outpoint once within the immutable vault. The handoff finalized refusals for an unauthorized assignment and an attempt to assign the same output to another caller. It checked the assigned caller and registered deposit against the same source state as each payout authorization. Both Bitcoin spends confirmed before the CSV refund height. The registrar remains a trust assumption of the fixture.</p>
       <div class="link-list">
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47521113548/job/145677464603">Outpoint assignment and payout handoff</a>
+      </div>
+      <p>A later isolated handoff retained both cooperative payouts and tested a third vault through its CSV refund. Bitcoin Core confirmed the 748,500-sat refund at block 113. After six descendant blocks, the registrar recorded the refund and closed the payout authorization. Settlement delivered 750,000 ZNN base units to the original depositor through a confirmed L1 receive. The early claim, new payout authorization and repeat refund claim reverted.</p>
+      <div class="link-list">
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47531129834/job/145708336401">CSV refund and Zenon L1 receive</a>
       </div>
       <p>A separate Phase 1 run restored 107 blocks through its funding tip on a fresh Bitcoin Core node with wallet support disabled. It confirmed both original Taproot spends and their signed sponsor transactions before block 113.</p>
       <div class="link-list">
