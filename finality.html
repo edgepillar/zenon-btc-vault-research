@@ -212,11 +212,19 @@
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47142876045/job/144382886567">Historical journal replay</a>
       </div>
       <h3 id="current-payable-replay">Current Vault payable replay</h3>
-      <p>PR #47 replayed one nine-call synthetic batch in the pinned native executor. Two funding admissions, two payable registrations and two authorizations succeeded. The other three authorizations reverted. The compiled Vault module matches the Phase 1 devnet handoff in PR #46. The replay checked separate ZNN and QSR credits and bound both assets and amounts to the payable journal. A fresh live proposal and proof-bearing Settlement acceptance remain open for this module.</p>
+      <p>PR #47 replayed one nine-call synthetic batch in the pinned native executor. Two funding admissions, two payable registrations and two authorizations succeeded. The other three authorizations reverted. The compiled Vault module matches the Phase 1 devnet handoff in PR #46. The replay checked separate ZNN and QSR credits and bound both assets and amounts to the payable journal.</p>
       <div class="link-list">
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47599451827/job/145924045999">Nine-call native replay</a>
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47599451827/artifacts/15966164380">Synthetic witness and checksum</a>
         <a href="https://github.com/edgepillar/zenon-btc-vault/pull/47">Current Vault replay source</a>
+      </div>
+      <h3 id="current-payable-capture">Current Vault proposal on the isolated devnet</h3>
+      <p>PR #48 captured nine admitted calls for Batch 5 at Momentum 122 on chain 69. The producer and RPC node agreed on the checkpoint. The batch was absent from Settlement and its first unconsumed ordinal was 5. The native executor replayed the accepted setup and the pending batch with the current Vault WASM and derived the payable journal.</p>
+      <p>Walletless Bitcoin Core checked both original signed Taproot payouts and their sponsor transactions. One checksum manifest binds those packages, the verified funding inputs, the pending proposal and the stopped Zenon checkpoint. A fresh validity proof and its on-chain acceptance remain open for this proposal.</p>
+      <div class="link-list">
+        <a href="https://github.com/edgepillar/zenon-btc-vault/pull/48">Live capture source</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47602345901/job/145933190318">Checkpoint and payable replay</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47602345901/artifacts/15968294435">Proposal and paired Bitcoin evidence</a>
       </div>
       <h3>Paired Bitcoin capture and Core proof</h3>
       <p>A separate Phase 2 capture records seven admitted calls at Momentum 129. Its checkpoint and original signed Bitcoin packages share one manifest. A fresh runner checked the archive digests, replayed both authorization paths against the recorded roots and restored the Bitcoin funding tip. Both package checks passed without broadcast.</p>
