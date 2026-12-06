@@ -171,6 +171,12 @@
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47570365219/artifacts/15956472123">Bitcoin rechecks and delivery evidence</a>
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47570200288/job/145831039946">Second branch change controls</a>
       </div>
+      <p id="refund-delivery-approval">PR #46 separates the finalized refund claim from the creation of a withdrawal message. The claim produced no outbox message, and the Settlement release queue stayed empty while the Bitcoin view was stale. The registrar checked the replacement Bitcoin block and both header views before submitting a separate approval for the same claim. The Vault refused a mismatched claim and a second approval. The approved message was relayed once, and the original depositor confirmed a receive for 750,000 ZNN base units on the isolated Zenon L1. The registrar authenticates the Bitcoin evidence off chain. Settlement callers can relay the message after the contract emits it.</p>
+      <div class="link-list">
+        <a href="https://github.com/edgepillar/zenon-btc-vault/pull/46">Separate approval before withdrawal</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47592213338/job/145900954402">Isolated Phase 1 handoff</a>
+        <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/47592213338/artifacts/15965378746">Refund and L1 receive evidence</a>
+      </div>
       <p>A separate Phase 1 run restored 107 blocks through its funding tip on a fresh Bitcoin Core node with wallet support disabled. It confirmed both original Taproot spends and their signed sponsor transactions before block 113.</p>
       <div class="link-list">
         <a href="https://github.com/edgepillar/zenon-btc-vault/actions/runs/46928586296/job/143630602531">Wallet-disabled confirmation</a>
